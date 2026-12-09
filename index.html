@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e17">
+<meta name="description" content="Jadwal Armada — Sistem Manajemen Jadwal Operasional Sopir Egy">
+<title>Jadwal Armada — Operations Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:#0a0e17; --bg-elev:#0e1420; --surface:#121a28; --surface-2:#182132; --surface-3:#1e2a40;
+  --line:#1f2b40; --line-strong:#2a3954;
+  --text:#e6ebf5; --text-2:#a8b3c7; --text-3:#6b7891;
+  --brand:#2f6fed; --brand-hover:#4a86ff; --brand-soft:rgba(47,111,237,.12); --brand-ring:rgba(47,111,237,.28);
+  --accent:#f5a524; --accent-hover:#ffb947; --accent-soft:rgba(245,165,36,.12);
+  --success:#17b26a; --success-soft:rgba(23,178,106,.12);
+  --danger:#e5484d; --danger-soft:rgba(229,72,77,.12);
+  --r-sm:6px; --r-md:10px; --r-lg:14px; --r-xl:18px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+  --shadow-md:0 4px 12px rgba(0,0,0,.35);
+  --shadow-lg:0 16px 40px rgba(0,0,0,.45);
+  --shadow-xl:0 24px 64px rgba(0,0,0,.55);
+  --font-body:'Inter',system-ui,-apple-system,sans-serif;
+  --font-display:'Plus Jakarta Sans','Inter',sans-serif;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+[data-theme="light"]{
+  --bg:#f7f8fa; --bg-elev:#ffffff; --surface:#ffffff; --surface-2:#f3f5f9; --surface-3:#e9edf4;
+  --line:#e3e8f0; --line-strong:#d3dae6;
+  --text:#0e1520; --text-2:#4d5a70; --text-3:#8491a8;
+  --brand:#1e5ee0; --brand-hover:#1750c4; --brand-soft:rgba(30,94,224,.08); --brand-ring:rgba(30,94,224,.2);
+  --accent:#d99000; --accent-hover:#bf7f00; --accent-soft:rgba(217,144,0,.1);
+  --success:#17b26a; --success-soft:rgba(23,178,106,.1);
+  --danger:#e5484d; --danger-soft:rgba(229,72,77,.1);
+  --shadow-sm:0 1px 2px rgba(15,23,42,.06);
+  --shadow-md:0 4px 12px rgba(15,23,42,.08);
+  --shadow-lg:0 16px 40px rgba(15,23,42,.12);
+  --shadow-xl:0 24px 64px rgba(15,23,42,.18);
+}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-body);background:var(--bg);color:var(--text);
+  min-height:100vh;min-height:100dvh;font-size:14px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  transition:background .25s,color .25s;
+  overflow-x:hidden;
+}
+::selection{background:var(--brand-soft);color:var(--text)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;-webkit-tap-highlight-color:transparent}
+input,textarea,select{font-family:inherit}
+svg{display:block;flex-shrink:0}
+img{max-width:100%;display:block}
+
+/* ==================== LOADER ==================== */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:28px;
+  background:
+    radial-gradient(900px 500px at 50% 40%,rgba(47,111,237,.10),transparent 65%),
+    var(--bg);
+  transition:opacity .5s ease,visibility .5s ease;
+  overflow:hidden;padding:20px;
+}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+#loader::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(47,111,237,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(47,111,237,.05) 1px,transparent 1px);
+  background-size:32px 32px;
+  mask-image:radial-gradient(circle at center,black 20%,transparent 70%);
+  -webkit-mask-image:radial-gradient(circle at center,black 20%,transparent 70%);
+  pointer-events:none;
+}
+
+.wheel-stage{position:relative;width:120px;height:120px;display:flex;align-items:center;justify-content:center;z-index:1}
+
+.wheel{
+  position:relative;width:120px;height:120px;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%,
+      #0a0e17 0%, #0a0e17 42%,
+      #1a2333 43%, #1a2333 55%,
+      #0d131f 56%, #0d131f 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.05),
+    0 10px 30px rgba(0,0,0,.5),
+    0 0 0 1px var(--line-strong);
+  animation:spinWheel 1.4s linear infinite;
+  will-change:transform;
+  transform:translateZ(0);
+  backface-visibility:hidden;
+}
+.wheel::before{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  background:repeating-conic-gradient(
+    from 0deg,
+    transparent 0deg 12deg,
+    rgba(245,165,36,.4) 12deg 14deg,
+    transparent 14deg 24deg
+  );
+  opacity:1;
+  mask:radial-gradient(circle, transparent 0 36%, black 36% 46%, transparent 46%);
+  -webkit-mask:radial-gradient(circle, transparent 0 36%, black 36% 46%, transparent 46%);
+}
+.wheel::after{
+  content:'';position:absolute;inset:22%;border-radius:50%;
+  background:conic-gradient(
+    from 0deg,
+    #1a2333 0deg 25deg, #2a3954 25deg 45deg,
+    #1a2333 45deg 70deg, #2a3954 70deg 90deg,
+    #1a2333 90deg 115deg, #2a3954 115deg 135deg,
+    #1a2333 135deg 160deg, #2a3954 160deg 180deg,
+    #1a2333 180deg 205deg, #2a3954 205deg 225deg,
+    #1a2333 225deg 250deg, #2a3954 250deg 270deg,
+    #1a2333 270deg 295deg, #2a3954 295deg 315deg,
+    #1a2333 315deg 340deg, #2a3954 340deg 360deg
+  );
+  box-shadow:inset 0 0 0 2px #0a0e17, inset 0 0 20px rgba(0,0,0,.6);
+}
+.wheel-hub{
+  position:absolute;inset:42%;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),#d48a10);
+  box-shadow:0 0 0 2px #0a0e17,0 0 18px rgba(245,165,36,.5),inset 0 -2px 4px rgba(0,0,0,.4);
+  z-index:2;
+  animation:pulseHub 1.4s ease-in-out infinite;
+  will-change:transform;
+}
+.wheel-shadow{
+  position:absolute;bottom:-14px;left:50%;
+  width:100px;height:10px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%);
+  filter:blur(6px);z-index:0;
+  animation:shadowPulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes spinWheel{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes shadowPulse{
+  from{opacity:.5;transform:translateX(-50%) scaleX(.9)}
+  to{opacity:.9;transform:translateX(-50%) scaleX(1.1)}
+}
+@keyframes pulseHub{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes authIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes sheetIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateX(20px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.loader-text{text-align:center;z-index:1}
+.loader-text h2{
+  font-family:var(--font-display);font-size:14px;font-weight:700;
+  letter-spacing:.4px;text-transform:uppercase;color:var(--text);
+  margin-bottom:6px;
+}
+.loader-text p{font-size:12px;color:var(--text-3);font-weight:500}
+
+.loader-progress{width:min(220px,80vw);display:flex;flex-direction:column;gap:10px;z-index:1}
+.loader-progress .track{height:2px;background:var(--surface-2);border-radius:100px;overflow:hidden}
+.loader-progress .fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--brand),var(--accent));
+  border-radius:100px;
+  transition:width .12s linear;
+}
+.loader-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11px;font-weight:600;color:var(--text-3);
+  letter-spacing:.4px;text-transform:uppercase;
+}
+.loader-meta .status{display:flex;align-items:center;gap:6px}
+.loader-meta .dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 8px var(--accent);
+  animation:blink 1.2s ease-in-out infinite;
+}
+
+/* ==================== APP ==================== */
+.app{
+  max-width:1200px;margin:0 auto;
+  padding:20px 24px 64px;
+  padding-top:calc(20px + var(--safe-top));
+  padding-bottom:calc(64px + var(--safe-bottom));
+}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 20px;margin-bottom:24px;
+  background:var(--bg-elev);border:1px solid var(--line);
+  border-radius:var(--r-lg);box-shadow:var(--shadow-sm);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.brand-mark{
+  width:36px;height:36px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-hover));
+  border-radius:var(--r-md);color:#fff;
+  box-shadow:0 2px 8px rgba(47,111,237,.35);
+}
+.brand-mark svg{width:20px;height:20px;stroke-width:2}
+.brand-text{line-height:1.2;min-width:0}
+.brand-text h1{
+  font-family:var(--font-display);font-size:15px;font-weight:800;letter-spacing:-.3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand-text h1 span{color:var(--accent)}
+.brand-text p{font-size:11.5px;color:var(--text-3);font-weight:500;margin-top:2px}
+.topbar-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+
+.role-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;
+  font-size:12px;font-weight:600;background:var(--surface-2);
+  border:1px solid var(--line);border-radius:100px;color:var(--text-2);
+  transition:.2s;white-space:nowrap;
+}
+.role-chip svg{width:14px;height:14px;stroke-width:2}
+.role-chip.admin{background:var(--success-soft);border-color:rgba(23,178,106,.25);color:var(--success)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:38px;padding:0 16px;font-size:13px;font-weight:600;
+  border-radius:var(--r-md);transition:background .15s,border-color .15s,transform .1s;
+  white-space:nowrap;letter-spacing:-.1px;min-height:40px;
+}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:15px;height:15px;stroke-width:2}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 1px 2px rgba(47,111,237,.4),inset 0 1px 0 rgba(255,255,255,.1)}
+.btn-primary:hover{background:var(--brand-hover)}
+.btn-accent{background:var(--accent);color:#1a1200;box-shadow:0 1px 2px rgba(245,165,36,.3),inset 0 1px 0 rgba(255,255,255,.15)}
+.btn-accent:hover{background:var(--accent-hover)}
+.btn-ghost{background:var(--surface-2);color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{background:var(--surface-3);border-color:var(--line-strong)}
+.btn-danger{background:var(--surface-2);color:var(--danger);border:1px solid var(--line)}
+.btn-danger:hover{background:var(--danger-soft);border-color:rgba(229,72,77,.3)}
+.btn-sm{height:32px;min-height:32px;padding:0 12px;font-size:12px;border-radius:8px}
+.btn-sm svg{width:13px;height:13px}
+.btn-icon{
+  width:38px;height:38px;min-width:38px;padding:0;
+  background:var(--surface-2);border:1px solid var(--line);
+  border-radius:var(--r-md);color:var(--text-2);
+  transition:.15s;display:grid;place-items:center;
+}
+.btn-icon:hover{background:var(--surface-3);color:var(--text);border-color:var(--line-strong)}
+.btn-icon svg{width:16px;height:16px;stroke-width:2}
+
+.page-header{
+  margin-bottom:20px;display:flex;align-items:flex-end;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;
+}
+.page-header h2{
+  font-family:var(--font-display);font-size:clamp(18px,3vw,22px);
+  font-weight:800;letter-spacing:-.6px;color:var(--text);line-height:1.2;
+}
+.page-header p{font-size:clamp(12px,2vw,13px);color:var(--text-3);margin-top:4px}
+.date-chip{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 14px;
+  font-size:12px;font-weight:600;background:var(--surface);
+  border:1px solid var(--line);border-radius:100px;color:var(--text-2);
+  white-space:nowrap;
+}
+.date-chip svg{width:14px;height:14px;color:var(--accent);stroke-width:2}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:24px}
+.kpi{
+  padding:16px 18px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);transition:.15s;
+}
+.kpi:hover{border-color:var(--line-strong);background:var(--surface-2)}
+.kpi-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.kpi-icon{
+  width:32px;height:32px;display:grid;place-items:center;
+  background:var(--brand-soft);border-radius:var(--r-sm);color:var(--brand);
+}
+.kpi-icon svg{width:16px;height:16px;stroke-width:2}
+.kpi:nth-child(2) .kpi-icon{background:var(--accent-soft);color:var(--accent)}
+.kpi:nth-child(3) .kpi-icon{background:var(--brand-soft);color:var(--brand)}
+.kpi:nth-child(4) .kpi-icon{background:var(--accent-soft);color:var(--accent)}
+.kpi-trend{font-size:11px;font-weight:600;color:var(--text-3);padding:3px 8px;background:var(--surface-2);border-radius:100px}
+.kpi-value{
+  font-family:var(--font-display);font-size:clamp(22px,4vw,26px);
+  font-weight:800;letter-spacing:-.8px;color:var(--text);line-height:1;
+}
+.kpi-label{
+  font-size:11.5px;color:var(--text-3);font-weight:600;
+  margin-top:6px;text-transform:uppercase;letter-spacing:.6px;
+}
+
+.tabs{
+  display:inline-flex;gap:2px;padding:3px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r-md);
+  margin-bottom:20px;max-width:100%;overflow-x:auto;
+  scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  padding:8px 16px;font-size:13px;font-weight:600;color:var(--text-3);
+  border-radius:7px;transition:.15s;display:flex;align-items:center;gap:7px;
+  white-space:nowrap;
+}
+.tab svg{width:14px;height:14px;stroke-width:2}
+.tab:hover{color:var(--text)}
+.tab.active{background:var(--surface-3);color:var(--text)}
+
+.panel{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);box-shadow:var(--shadow-sm);
+  overflow:hidden;margin-bottom:16px;
+}
+.panel-head{
+  padding:16px 20px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;
+}
+.panel-head h3{
+  font-family:var(--font-display);font-size:14px;font-weight:700;
+  letter-spacing:-.2px;display:flex;align-items:center;gap:8px;
+}
+.panel-head h3 svg{width:16px;height:16px;color:var(--text-3);stroke-width:2}
+.panel-body{padding:20px}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+label{font-size:12px;font-weight:600;color:var(--text-2);letter-spacing:-.1px}
+.field{
+  height:40px;padding:0 12px;background:var(--bg-elev);
+  border:1px solid var(--line-strong);border-radius:var(--r-md);
+  color:var(--text);font-size:14px;transition:.15s;outline:none;width:100%;
+}
+.field:hover{border-color:var(--text-3)}
+.field:focus{
+  border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft);background:var(--surface);
+}
+.field::placeholder{color:var(--text-3)}
+textarea.field{height:auto;min-height:76px;padding:10px 12px;resize:vertical;line-height:1.5}
+.field[type="date"]{color-scheme:dark}
+[data-theme="light"] .field[type="date"]{color-scheme:light}
+
+.toolbar-row{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.search-input-wrap{flex:1;min-width:240px;position:relative}
+.search-input-wrap svg{
+  position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  width:15px;height:15px;color:var(--text-3);pointer-events:none;stroke-width:2;
+}
+.search-input-wrap input{
+  width:100%;height:40px;padding:0 12px 0 36px;background:var(--bg-elev);
+  border:1px solid var(--line-strong);border-radius:var(--r-md);
+  color:var(--text);font-size:14px;outline:none;transition:.15s;
+}
+.search-input-wrap input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.search-input-wrap input::placeholder{color:var(--text-3)}
+
+.filter-select{
+  height:40px;padding:0 32px 0 12px;background:var(--bg-elev);
+  border:1px solid var(--line-strong);border-radius:var(--r-md);
+  color:var(--text);font-size:13px;font-weight:500;
+  cursor:pointer;outline:none;transition:.15s;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7891' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+}
+.filter-select:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+
+.schedule-list{display:flex;flex-direction:column;gap:8px;padding:16px 20px}
+.row{
+  display:flex;align-items:center;gap:16px;padding:14px 16px;
+  background:var(--bg-elev);border:1px solid var(--line);
+  border-radius:var(--r-md);transition:border-color .15s,background .15s;
+}
+.row:hover{border-color:var(--line-strong);background:var(--surface-2)}
+.row-date{
+  flex:none;width:52px;height:52px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--surface-2);border:1px solid var(--line-strong);
+  border-radius:var(--r-md);line-height:1;position:relative;overflow:hidden;
+}
+.row-date::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);
+}
+.row-date .d{
+  font-family:var(--font-display);font-size:20px;font-weight:800;
+  letter-spacing:-.5px;color:var(--text);margin-top:2px;
+}
+.row-date .m{
+  font-size:9.5px;font-weight:700;color:var(--text-3);
+  text-transform:uppercase;letter-spacing:.5px;margin-top:2px;
+}
+.row-main{flex:1;min-width:0}
+.row-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.row-title strong{font-size:13.5px;font-weight:600;color:var(--text);letter-spacing:-.1px}
+.badge{
+  display:inline-flex;align-items:center;gap:4px;padding:2px 8px;
+  font-size:10.5px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.4px;border-radius:100px;
+}
+.badge-day{background:var(--accent-soft);color:var(--accent)}
+.row-meta{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--text-2)}
+.row-meta span{display:inline-flex;align-items:center;gap:6px}
+.row-meta svg{width:14px;height:14px;color:var(--text-3);flex:none;stroke-width:2}
+.row-meta b{color:var(--text);font-weight:600}
+.row-note{
+  margin-top:10px;padding:8px 12px;background:var(--surface-2);
+  border-left:2px solid var(--brand);border-radius:6px;
+  font-size:12.5px;color:var(--text-2);line-height:1.5;
+}
+.row-note svg{display:inline-block;vertical-align:-2px;width:13px;height:13px;margin-right:4px;color:var(--text-3)}
+.row-actions{display:flex;gap:4px;flex:none}
+.action-btn{
+  width:36px;height:36px;min-width:36px;display:grid;place-items:center;
+  border-radius:var(--r-sm);background:transparent;color:var(--text-3);
+  border:1px solid transparent;transition:.15s;
+}
+.action-btn svg{width:14px;height:14px;stroke-width:2}
+.action-btn.edit:hover{background:var(--brand-soft);color:var(--brand);border-color:rgba(47,111,237,.2)}
+.action-btn.del:hover{background:var(--danger-soft);color:var(--danger);border-color:rgba(229,72,77,.2)}
+
+.empty{text-align:center;padding:64px 24px}
+.empty svg{width:48px;height:48px;color:var(--text-3);margin:0 auto 16px;stroke-width:1.5;opacity:.5}
+.empty h4{
+  font-family:var(--font-display);font-size:14px;font-weight:700;
+  color:var(--text);margin-bottom:6px;letter-spacing:-.2px;
+}
+.empty p{font-size:13px;color:var(--text-3);max-width:340px;margin:0 auto;line-height:1.6}
+
+/* ==================== MODAL SIGN IN ==================== */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(4,8,15,.75);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;
+  padding:20px;z-index:100;overflow-y:auto;
+}
+.modal-bg.active{display:flex;animation:fadeIn .2s ease}
+
+.modal-auth{
+  display:grid;grid-template-columns:1fr 1.05fr;
+  width:100%;max-width:840px;background:var(--bg-elev);
+  border:1px solid var(--line-strong);border-radius:var(--r-xl);
+  overflow:hidden;box-shadow:var(--shadow-xl);
+  animation:authIn .28s cubic-bezier(.16,1,.3,1);
+  max-height:calc(100vh - 40px);
+}
+
+.auth-brand{
+  padding:36px 32px;
+  background:
+    radial-gradient(500px 400px at 20% 20%,rgba(47,111,237,.18),transparent 60%),
+    radial-gradient(400px 300px at 90% 90%,rgba(245,165,36,.10),transparent 60%),
+    linear-gradient(160deg,#0e1420 0%,#121a28 100%);
+  border-right:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+[data-theme="light"] .auth-brand{
+  background:
+    radial-gradient(500px 400px at 20% 20%,rgba(30,94,224,.12),transparent 60%),
+    radial-gradient(400px 300px at 90% 90%,rgba(217,144,0,.08),transparent 60%),
+    linear-gradient(160deg,#eef3ff 0%,#f7f9ff 100%);
+}
+.auth-brand::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(47,111,237,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(47,111,237,.06) 1px,transparent 1px);
+  background-size:24px 24px;
+  mask-image:radial-gradient(circle at 30% 30%,black 10%,transparent 70%);
+  -webkit-mask-image:radial-gradient(circle at 30% 30%,black 10%,transparent 70%);
+  pointer-events:none;
+}
+.auth-brand-content{position:relative;z-index:1}
+.auth-logo{
+  width:44px;height:44px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-hover));
+  border-radius:12px;color:#fff;
+  box-shadow:0 4px 16px rgba(47,111,237,.4);margin-bottom:24px;
+}
+.auth-logo svg{width:24px;height:24px;stroke-width:2}
+.auth-brand h2{
+  font-family:var(--font-display);font-size:24px;font-weight:800;
+  letter-spacing:-.8px;color:var(--text);line-height:1.25;margin-bottom:10px;
+}
+.auth-brand h2 span{color:var(--accent)}
+.auth-brand p{font-size:13px;color:var(--text-2);line-height:1.6;font-weight:500;margin-bottom:28px}
+.auth-features{display:flex;flex-direction:column;gap:12px}
+.auth-feature{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:12.5px;color:var(--text-2);font-weight:500;line-height:1.5;
+}
+.auth-feature-icon{
+  width:22px;height:22px;flex:none;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand);border-radius:6px;
+}
+.auth-feature-icon svg{width:12px;height:12px;stroke-width:2.5}
+.auth-brand-footer{
+  position:relative;z-index:1;font-size:11px;color:var(--text-3);
+  font-weight:500;padding-top:20px;margin-top:24px;border-top:1px solid var(--line);
+}
+.auth-brand-footer strong{color:var(--text-2);font-weight:600}
+
+.auth-form{
+  padding:36px 32px;display:flex;flex-direction:column;
+  overflow-y:auto;position:relative;
+}
+.auth-close{
+  position:absolute;top:16px;right:16px;width:32px;height:32px;
+  display:grid;place-items:center;border-radius:var(--r-sm);
+  color:var(--text-3);transition:.15s;z-index:2;
+}
+.auth-close:hover{background:var(--surface-2);color:var(--text)}
+.auth-close svg{width:16px;height:16px;stroke-width:2}
+
+.auth-header{margin-bottom:24px}
+.auth-header h3{
+  font-family:var(--font-display);font-size:20px;font-weight:800;
+  letter-spacing:-.5px;color:var(--text);margin-bottom:6px;
+}
+.auth-header p{font-size:13px;color:var(--text-3);line-height:1.5}
+
+.auth-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.auth-field label{font-size:12px;font-weight:600;color:var(--text-2);letter-spacing:-.1px}
+.auth-input-wrap{position:relative}
+.auth-input-icon{
+  position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  width:15px;height:15px;color:var(--text-3);pointer-events:none;
+  stroke-width:2;transition:color .15s;
+}
+.auth-input-wrap:focus-within .auth-input-icon{color:var(--brand)}
+.auth-input{
+  width:100%;height:44px;padding:0 12px 0 38px;
+  background:var(--surface);border:1.5px solid var(--line-strong);
+  border-radius:var(--r-md);color:var(--text);font-size:14px;font-weight:500;
+  outline:none;transition:.15s;
+}
+.auth-input:hover{border-color:var(--text-3)}
+.auth-input:focus{
+  border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-ring);background:var(--bg-elev);
+}
+.auth-input::placeholder{color:var(--text-3);font-weight:400}
+.auth-input.pw{padding-right:44px}
+
+.auth-pw-toggle{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  width:32px;height:32px;display:grid;place-items:center;
+  border-radius:var(--r-sm);color:var(--text-3);transition:.15s;
+}
+.auth-pw-toggle:hover{background:var(--surface-2);color:var(--text)}
+.auth-pw-toggle svg{width:16px;height:16px;stroke-width:2}
+
+.auth-row{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;flex-wrap:wrap;gap:8px;
+}
+.auth-checkbox{
+  display:flex;align-items:center;gap:7px;font-size:12.5px;
+  color:var(--text-2);font-weight:500;cursor:pointer;user-select:none;
+}
+.auth-checkbox input{width:15px;height:15px;accent-color:var(--brand);cursor:pointer}
+.auth-link{font-size:12.5px;font-weight:600;color:var(--brand);transition:.15s}
+.auth-link:hover{color:var(--brand-hover);text-decoration:underline}
+
+.auth-submit{
+  width:100%;height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--brand);color:#fff;border-radius:var(--r-md);
+  font-size:13.5px;font-weight:600;transition:.15s;
+  box-shadow:0 1px 2px rgba(47,111,237,.4),inset 0 1px 0 rgba(255,255,255,.1);
+  margin-bottom:20px;
+}
+.auth-submit:hover:not(:disabled){background:var(--brand-hover)}
+.auth-submit:active:not(:disabled){transform:translateY(1px)}
+.auth-submit:disabled{opacity:.7;cursor:not-allowed}
+.auth-submit svg{width:16px;height:16px;stroke-width:2}
+.auth-submit.loading svg{animation:spin 0.8s linear infinite}
+
+.auth-info{
+  padding:12px 14px;background:var(--surface-2);
+  border:1px solid var(--line);border-radius:var(--r-md);
+  display:flex;gap:10px;margin-top:auto;
+}
+.auth-info-icon{
+  width:28px;height:28px;flex:none;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);border-radius:6px;
+}
+.auth-info-icon svg{width:14px;height:14px;stroke-width:2}
+.auth-info-body{flex:1;min-width:0}
+.auth-info-title{
+  font-size:11.5px;font-weight:700;color:var(--text);
+  margin-bottom:6px;letter-spacing:.2px;
+}
+.auth-info-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:11.5px;color:var(--text-3);padding:3px 0;flex-wrap:wrap;
+}
+.auth-info-row code{
+  background:var(--surface-3);padding:2px 7px;border-radius:4px;
+  font-family:ui-monospace,'SF Mono',Menlo,monospace;
+  font-size:11px;color:var(--accent);font-weight:600;word-break:break-all;
+}
+
+.toast-wrap{
+  position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;
+  gap:8px;z-index:200;max-width:calc(100vw - 40px);
+  padding-bottom:var(--safe-bottom);
+}
+.toast{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;
+  background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:var(--r-md);box-shadow:var(--shadow-md);
+  font-size:13px;font-weight:500;color:var(--text);
+  min-width:260px;max-width:380px;
+  animation:toastIn .22s cubic-bezier(.16,1,.3,1) both;
+}
+.toast.out{animation:toastOut .18s ease forwards}
+.toast svg{width:16px;height:16px;flex:none;stroke-width:2.2}
+.toast.success svg{color:var(--success)}
+.toast.error svg{color:var(--danger)}
+.toast.info svg{color:var(--brand)}
+
+/* ==================== RESPONSIVE ==================== */
+@media(max-width:900px){
+  .app{padding:18px 20px 56px;padding-top:calc(18px + var(--safe-top))}
+  .topbar{padding:12px 16px;margin-bottom:20px}
+}
+@media(max-width:768px){
+  .app{padding:16px 16px 48px;padding-top:calc(16px + var(--safe-top))}
+  .topbar{padding:12px 14px;border-radius:var(--r-md);gap:10px}
+  .brand-text p{display:none}
+  .brand-text h1{font-size:14px}
+  .brand-mark{width:34px;height:34px}
+  .kpi-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{padding:14px 16px}
+  .form-grid{grid-template-columns:1fr}
+  .row{flex-wrap:wrap;gap:12px;padding:14px}
+  .row-date{width:48px;height:48px}
+  .row-date .d{font-size:18px}
+  .row-actions{width:100%;justify-content:flex-end;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+  .action-btn{width:40px;height:40px}
+  .toolbar-row{flex-direction:column}
+  .search-input-wrap{min-width:0;width:100%}
+  .filter-select{width:100%}
+  .btn span.txt{display:none}
+  .btn{padding:0 12px;width:38px;min-width:38px}
+  .btn-primary,.btn-danger{padding:0 10px;width:38px}
+  .btn-icon{width:38px;height:38px}
+  .page-header h2{font-size:18px}
+  .date-chip{display:none}
+  .wheel-stage{width:100px;height:100px}
+  .wheel{width:100px;height:100px}
+
+  .modal-auth{grid-template-columns:1fr;max-width:420px;max-height:calc(100vh - 32px)}
+  .auth-brand{padding:24px 24px 20px;border-right:none;border-bottom:1px solid var(--line)}
+  .auth-brand::before{display:none}
+  .auth-brand h2{font-size:18px;margin-bottom:8px}
+  .auth-brand p{font-size:12px;margin-bottom:0}
+  .auth-features{display:none}
+  .auth-brand-footer{display:none}
+  .auth-logo{width:38px;height:38px;margin-bottom:16px}
+  .auth-logo svg{width:20px;height:20px}
+  .auth-form{padding:24px}
+  .auth-header h3{font-size:17px}
+}
+@media(max-width:480px){
+  .app{padding:12px 12px 40px;padding-top:calc(12px + var(--safe-top))}
+  .topbar{padding:10px 12px;border-radius:var(--r-md);margin-bottom:16px}
+  .brand{gap:10px}
+  .brand-text h1{font-size:13px}
+  .brand-mark{width:32px;height:32px;border-radius:8px}
+  .brand-mark svg{width:18px;height:18px}
+  .topbar-actions{gap:6px}
+  .role-chip{padding:5px 10px;font-size:11px}
+  .role-chip span{display:none}
+  .kpi-grid{grid-template-columns:1fr;gap:8px}
+  .kpi{padding:12px 14px}
+  .kpi-value{font-size:22px}
+  .kpi-head{margin-bottom:8px}
+  .page-header{margin-bottom:16px}
+  .page-header h2{font-size:16px}
+  .tabs{margin-bottom:16px}
+  .tab{padding:7px 12px;font-size:12px}
+  .panel-head{padding:14px 16px}
+  .panel-body{padding:16px}
+  .schedule-list{padding:12px 16px}
+  .row{padding:12px;gap:10px}
+  .row-date{width:44px;height:44px}
+  .row-date .d{font-size:16px}
+  .row-title strong{font-size:12.5px}
+  .row-meta{gap:10px;font-size:12px}
+  .row-meta svg{width:13px;height:13px}
+  .row-note{font-size:12px;padding:7px 10px}
+  .empty{padding:48px 16px}
+  .empty svg{width:40px;height:40px}
+  .empty h4{font-size:13px}
+  .empty p{font-size:12px}
+
+  .modal-bg{padding:12px;align-items:flex-end}
+  .modal-auth{
+    max-width:100%;max-height:92vh;
+    border-radius:var(--r-lg) var(--r-lg) 0 0;
+    animation:sheetIn .3s cubic-bezier(.16,1,.3,1);
+  }
+  .auth-brand{padding:20px 20px 16px}
+  .auth-brand h2{font-size:16px}
+  .auth-logo{width:34px;height:34px;margin-bottom:12px;border-radius:8px}
+  .auth-logo svg{width:18px;height:18px}
+  .auth-form{padding:20px}
+  .auth-header{margin-bottom:20px}
+  .auth-header h3{font-size:16px}
+  .auth-header p{font-size:12px}
+  .auth-input{height:42px}
+  .auth-submit{height:42px;font-size:13px}
+  .auth-info-row{font-size:11px}
+  .auth-close{top:12px;right:12px;width:28px;height:28px}
+
+  .toast-wrap{left:12px;right:12px;bottom:12px}
+  .toast{min-width:0;width:100%}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .modal-bg{padding:8px;align-items:center}
+  .modal-auth{max-height:95vh;overflow-y:auto}
+  .auth-brand{padding:16px 20px}
+  .auth-logo{width:32px;height:32px;margin-bottom:8px}
+  .auth-brand h2{font-size:15px;margin-bottom:4px}
+  .auth-brand p{display:none}
+  .auth-brand-footer{display:none}
+  .auth-form{padding:16px 20px}
+  .auth-header{margin-bottom:12px}
+  .auth-header h3{font-size:15px}
+  #loader{gap:16px}
+  .wheel-stage{width:80px;height:80px}
+  .wheel{width:80px;height:80px}
+  .loader-text h2{font-size:12px}
+  .loader-progress{width:180px}
+}
+@media(hover:none){
+  .kpi:hover{transform:none}
+  .row:hover{transform:none}
+  .btn:active{transform:scale(.98)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *:not(.wheel):not(.wheel-hub):not(.wheel-shadow):not(.loader-meta .dot):not(.auth-submit.loading svg){
+    transition-duration:.01ms !important;
+  }
+  .wheel{animation:spinWheel 1.4s linear infinite !important}
+  .wheel-hub{animation:none !important}
+  .wheel-shadow{animation:none !important}
+  .auth-submit.loading svg{animation:spin 0.8s linear infinite !important}
+}
+
+@media print{
+  .topbar-actions,.tabs,.row-actions,#loader,.toast-wrap,.modal-bg{display:none !important}
+  body{background:#fff;color:#000}
+  .app{max-width:100%;padding:0}
+  .panel,.kpi,.row{border-color:#ccc;box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="wheel-stage">
+    <div class="wheel-shadow"></div>
+    <div class="wheel"><div class="wheel-hub"></div></div>
+  </div>
+  <div class="loader-text">
+    <h2>Jadwal Armada</h2>
+    <p>Memuat data operasional armada</p>
+  </div>
+  <div class="loader-progress">
+    <div class="track"><div class="fill" id="loaderFill"></div></div>
+    <div class="loader-meta">
+      <div class="status"><span class="dot"></span>Initializing</div>
+      <span id="loaderPct">0%</span>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+          <circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>Jadwal <span>Armada</span></h1>
+        <p>Operations Management Console</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="roleChip" class="role-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span>Viewer</span>
+      </span>
+      <button id="themeBtn" class="btn-icon" title="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" id="themeIcon">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+      <button id="loginBtn" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        <span class="txt">Sign In</span>
+      </button>
+      <button id="logoutBtn" class="btn btn-danger" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>
+        </svg>
+        <span class="txt">Sign Out</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <h2>Jadwal Operasional</h2>
+      <p>Pantau dan kelola jadwal perjalanan sopir Egy</p>
+    </div>
+    <div class="date-chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+      </svg>
+      <span id="todayChip">—</span>
+    </div>
+  </div>
+
+  <!-- KPI -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-head">
+        <div class="kpi-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+          </svg>
+        </div>
+        <span class="kpi-trend">Total</span>
+      </div>
+      <div class="kpi-value" id="kpiTotal">0</div>
+      <div class="kpi-label">Total Jadwal</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-head">
+        <div class="kpi-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>
+          </svg>
+        </div>
+        <span class="kpi-trend">MTD</span>
+      </div>
+      <div class="kpi-value" id="kpiMonth">0</div>
+      <div class="kpi-label">Bulan Ini</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-head">
+        <div class="kpi-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <span class="kpi-trend">Unik</span>
+      </div>
+      <div class="kpi-value" id="kpiArea">0</div>
+      <div class="kpi-label">Daerah Tujuan</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-head">
+        <div class="kpi-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+            <circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>
+          </svg>
+        </div>
+        <span class="kpi-trend">Unit</span>
+      </div>
+      <div class="kpi-value" id="kpiVehicle">0</div>
+      <div class="kpi-label">Kendaraan</div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" data-tab="jadwal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/>
+      </svg>
+      Jadwal
+    </button>
+    <button class="tab" data-tab="kelola" id="tabKelola" style="display:none;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>
+      </svg>
+      Kelola
+    </button>
+  </div>
+
+  <!-- PANEL KELOLA -->
+  <div id="panelKelola" class="panel" style="display:none;">
+    <div class="panel-head">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        <span id="formTitle">Tambah Jadwal Baru</span>
+      </h3>
+      <button id="resetBtn" class="btn btn-ghost btn-sm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+        </svg>
+        Reset
+      </button>
+    </div>
+    <div class="panel-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="fTanggal">Tanggal</label>
+          <input type="date" id="fTanggal" class="field" required>
+        </div>
+        <div class="form-group">
+          <label for="fKendaraan">Kendaraan</label>
+          <input type="text" id="fKendaraan" class="field" placeholder="Contoh: Toyota Avanza · B 1234 XYZ" required>
+        </div>
+        <div class="form-group full">
+          <label for="fDaerah">Daerah Tujuan</label>
+          <input type="text" id="fDaerah" class="field" placeholder="Contoh: Bandung, Cimahi" required>
+        </div>
+        <div class="form-group full">
+          <label for="fCatatan">Catatan <span style="color:var(--text-3);font-weight:400">(opsional)</span></label>
+          <textarea id="fCatatan" class="field" placeholder="Contoh: bawa barang, jam berangkat 07.00"></textarea>
+        </div>
+      </div>
+      <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="saveBtn" class="btn btn-accent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+          </svg>
+          Simpan Jadwal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL JADWAL -->
+  <div id="panelJadwal" class="panel">
+    <div class="panel-head">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+        </svg>
+        Daftar Jadwal
+      </h3>
+      <span class="role-chip" id="countChip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/>
+        </svg>
+        <span id="countInfo">0</span>
+      </span>
+    </div>
+    <div style="padding:16px 20px 0;">
+      <div class="toolbar-row">
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Cari daerah, kendaraan, atau catatan...">
+        </div>
+        <select class="filter-select" id="sortSelect">
+          <option value="asc">Tanggal: Terdekat</option>
+          <option value="desc">Tanggal: Terbaru</option>
+        </select>
+      </div>
+    </div>
+    <div id="scheduleList" class="schedule-list"></div>
+  </div>
+
+</div>
+
+<!-- MODAL SIGN IN -->
+<div class="modal-bg" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal-auth">
+    <div class="auth-brand">
+      <div class="auth-brand-content">
+        <div class="auth-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+            <circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>
+          </svg>
+        </div>
+        <h2>Jadwal <span>Armada</span></h2>
+        <p>Platform manajemen jadwal operasional armada sopir Egy. Kelola jadwal, kendaraan, dan rute dalam satu dashboard.</p>
+        <div class="auth-features">
+          <div class="auth-feature">
+            <div class="auth-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <span>Kelola jadwal & rute secara real-time</span>
+          </div>
+          <div class="auth-feature">
+            <div class="auth-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <span>Monitoring kendaraan operasional</span>
+          </div>
+          <div class="auth-feature">
+            <div class="auth-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <span>Akses multi-device, responsif penuh</span>
+          </div>
+        </div>
+      </div>
+      <div class="auth-brand-footer">
+        <strong>Secure Admin Access</strong> · Jadwal Armada v1.0
+      </div>
+    </div>
+
+    <div class="auth-form">
+      <button class="auth-close" id="closeModalBtn" aria-label="Tutup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <div class="auth-header">
+        <h3 id="authTitle">Sign in to your account</h3>
+        <p>Masukkan kredensial administrator untuk melanjutkan.</p>
+      </div>
+      <form id="authForm" autocomplete="on">
+        <div class="auth-field">
+          <label for="username">Username</label>
+          <div class="auth-input-wrap">
+            <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+            <input type="text" id="username" class="auth-input" placeholder="Masukkan username admin" autocomplete="username" required>
+          </div>
+        </div>
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <div class="auth-input-wrap">
+            <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <input type="password" id="password" class="auth-input pw" placeholder="Masukkan password" autocomplete="current-password" required>
+            <button type="button" class="auth-pw-toggle" id="pwToggle" aria-label="Tampilkan sandi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="auth-row">
+          <label class="auth-checkbox">
+            <input type="checkbox" id="rememberMe">
+            <span>Ingat saya</span>
+          </label>
+          <a href="#" class="auth-link" onclick="event.preventDefault()">Lupa password?</a>
+        </div>
+        <button type="submit" class="auth-submit" id="doLoginBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/>
+          </svg>
+          <span>Sign In</span>
+        </button>
+      </form>
+      <div class="auth-info">
+        <div class="auth-info-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="auth-info-body">
+          <div class="auth-info-title">Kredensial Akses Admin</div>
+          <div class="auth-info-row"><span>Username</span><code>admin26</code></div>
+          <div class="auth-info-row"><span>Password</span><code>admin26</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* ==================== KONFIGURASI ==================== */
+const ADMIN_USER = 'admin26';
+const ADMIN_PASS = 'admin26';
+const STORAGE_KEY = 'jadwal_egy_sopir';
+
+let schedules = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+let isAdmin = false;
+let editId = null;
+let activeTab = 'jadwal';
+
+const $ = id => document.getElementById(id);
+const scheduleList = $('scheduleList');
+
+/* ==================== LOADER — FIXED ==================== */
+(function initLoader(){
+  const overlay = $('loader');
+  const fill = $('loaderFill');
+  const pctEl = $('loaderPct');
+  if(!overlay) return;
+
+  const DURATION = 5000;
+  const startTime = Date.now();
+  let finished = false;
+  let intervalId = null;
+
+  function finish(){
+    if(finished) return;
+    finished = true;
+    if(intervalId) clearInterval(intervalId);
+    overlay.classList.add('hide');
+    setTimeout(() => {
+      if(overlay.parentNode) overlay.remove();
+    }, 600);
+  }
+
+  intervalId = setInterval(() => {
+    const elapsed = Date.now() - startTime;
+    const pct = Math.min(100, Math.floor((elapsed / DURATION) * 100));
+    if(fill) fill.style.width = pct + '%';
+    if(pctEl) pctEl.textContent = pct + '%';
+    if(elapsed >= DURATION) finish();
+  }, 50);
+
+  function raf(now){
+    if(finished) return;
+    const elapsed = now - startTime;
+    const pct = Math.min(100, (elapsed / DURATION) * 100);
+    if(fill) fill.style.width = pct + '%';
+    if(pctEl) pctEl.textContent = Math.floor(pct) + '%';
+    if(elapsed < DURATION) requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+
+  setTimeout(finish, 5500);
+})();
+
+/* ==================== ICONS ==================== */
+const ICON = {
+  edit:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>`,
+  trash:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`,
+  car:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>`,
+  pin:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  note:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+  empty:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+  search:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+  check:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+  warn:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>`,
+  info:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>`
+};
+
+/* ==================== TOAST ==================== */
+function toast(msg, type='info'){
+  const icons = {info:ICON.info, success:ICON.check, error:ICON.warn};
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `${icons[type]}<span>${msg}</span>`;
+  $('toastWrap').appendChild(el);
+  setTimeout(() => {
+    el.classList.add('out');
+    setTimeout(() => el.remove(), 200);
+  }, 3000);
+}
+
+/* ==================== THEME ==================== */
+(function initTheme(){
+  const saved = localStorage.getItem('egy_theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  updateThemeIcon(saved);
+  $('themeBtn').onclick = () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('egy_theme', next);
+    updateThemeIcon(next);
+  };
+})();
+function updateThemeIcon(theme){
+  const icon = $('themeIcon');
+  if(theme === 'dark'){
+    icon.innerHTML = `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>`;
+  } else {
+    icon.innerHTML = `<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>`;
+  }
+}
+
+/* ==================== DATE ==================== */
+function todayChip(){
+  const d = new Date();
+  $('todayChip').textContent = d.toLocaleDateString('id-ID', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+}
+
+/* ==================== RENDER ==================== */
+function render(){
+  $('loginBtn').style.display = isAdmin ? 'none' : 'inline-flex';
+  $('logoutBtn').style.display = isAdmin ? 'inline-flex' : 'none';
+  $('tabKelola').style.display = isAdmin ? 'inline-flex' : 'none';
+  if(!isAdmin && activeTab === 'kelola') switchTab('jadwal');
+
+  const roleChip = $('roleChip');
+  if(isAdmin){
+    roleChip.className = 'role-chip admin';
+    roleChip.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Admin</span>`;
+  } else {
+    roleChip.className = 'role-chip';
+    roleChip.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>Viewer</span>`;
+  }
+
+  $('panelKelola').style.display = (isAdmin && activeTab === 'kelola') ? 'block' : 'none';
+  $('panelJadwal').style.display = activeTab === 'jadwal' ? 'block' : 'none';
+
+  renderKPI();
+  renderList();
+}
+
+function renderKPI(){
+  $('kpiTotal').textContent = schedules.length;
+  const now = new Date();
+  const ym = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
+  $('kpiMonth').textContent = schedules.filter(s => (s.tanggal||'').startsWith(ym)).length;
+  $('kpiArea').textContent = new Set(schedules.map(s => (s.daerah||'').trim().toLowerCase()).filter(Boolean)).size;
+  $('kpiVehicle').textContent = new Set(schedules.map(s => (s.kendaraan||'').trim().toLowerCase()).filter(Boolean)).size;
+}
+
+function renderList(){
+  const q = $('searchInput').value.trim().toLowerCase();
+  const sort = $('sortSelect').value;
+  let data = schedules.filter(s => {
+    if(!q) return true;
+    return (s.daerah||'').toLowerCase().includes(q)
+        || (s.kendaraan||'').toLowerCase().includes(q)
+        || (s.catatan||'').toLowerCase().includes(q);
+  });
+  data.sort((a,b) => sort === 'desc'
+    ? (b.tanggal||'').localeCompare(a.tanggal||'')
+    : (a.tanggal||'').localeCompare(b.tanggal||'')
+  );
+  $('countInfo').textContent = data.length;
+  scheduleList.innerHTML = '';
+
+  if(data.length === 0){
+    scheduleList.innerHTML = `
+      <div class="empty">
+        ${q ? ICON.search : ICON.empty}
+        <h4>${q ? 'Tidak ada hasil' : 'Belum ada jadwal'}</h4>
+        <p>${q ? 'Coba kata kunci lain atau ubah filter pencarian.' : (isAdmin ? 'Buka tab Kelola untuk menambahkan jadwal pertama.' : 'Silakan tunggu administrator menambahkan jadwal.')}</p>
+      </div>`;
+    return;
+  }
+
+  data.forEach(item => {
+    const d = item.tanggal ? new Date(item.tanggal + 'T00:00:00') : null;
+    const day = d ? d.getDate() : '—';
+    const mon = d ? d.toLocaleDateString('id-ID',{month:'short'}) : '—';
+    const weekday = d ? d.toLocaleDateString('id-ID',{weekday:'long'}) : '';
+    const fullDate = d ? d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}) : '—';
+
+    const el = document.createElement('div');
+    el.className = 'row';
+    el.innerHTML = `
+      <div class="row-date">
+        <span class="d">${day}</span>
+        <span class="m">${mon}</span>
+      </div>
+      <div class="row-main">
+        <div class="row-title">
+          <strong>${fullDate}</strong>
+          <span class="badge badge-day">${weekday}</span>
+        </div>
+        <div class="row-meta">
+          <span>${ICON.car}<b>Kendaraan:</b> ${escapeHtml(item.kendaraan || '—')}</span>
+          <span>${ICON.pin}<b>Daerah:</b> ${escapeHtml(item.daerah || '—')}</span>
+        </div>
+        ${item.catatan ? `<div class="row-note">${ICON.note}${escapeHtml(item.catatan)}</div>` : ''}
+      </div>
+      ${isAdmin ? `
+      <div class="row-actions">
+        <button class="action-btn edit" title="Edit jadwal" onclick="editData('${item.id}')">${ICON.edit}</button>
+        <button class="action-btn del" title="Hapus jadwal" onclick="hapusData('${item.id}')">${ICON.trash}</button>
+      </div>` : ''}
+    `;
+    scheduleList.appendChild(el);
+  });
+}
+
+/* ==================== UTIL ==================== */
+function escapeHtml(s=''){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function save(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(schedules));
+  render();
+}
+function switchTab(tab){
+  activeTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  render();
+}
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+
+/* ==================== CRUD ==================== */
+$('saveBtn').onclick = () => {
+  if(!isAdmin){ toast('Hanya admin yang dapat menyimpan.', 'error'); return; }
+  const tanggal   = $('fTanggal').value;
+  const kendaraan = $('fKendaraan').value.trim();
+  const daerah    = $('fDaerah').value.trim();
+  const catatan   = $('fCatatan').value.trim();
+  if(!tanggal || !kendaraan || !daerah){
+    toast('Tanggal, kendaraan, dan daerah wajib diisi.', 'error');
+    return;
+  }
+  if(editId){
+    const idx = schedules.findIndex(s => s.id === editId);
+    if(idx > -1) schedules[idx] = { ...schedules[idx], tanggal, kendaraan, daerah, catatan };
+    editId = null;
+    $('formTitle').textContent = 'Tambah Jadwal Baru';
+    $('saveBtn').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Simpan Jadwal`;
+    toast('Jadwal berhasil diperbarui.', 'success');
+  } else {
+    schedules.push({ id: Date.now().toString(), tanggal, kendaraan, daerah, catatan });
+    toast('Jadwal baru berhasil ditambahkan.', 'success');
+  }
+  resetForm();
+  save();
+  switchTab('jadwal');
+};
+
+$('resetBtn').onclick = () => { resetForm(); toast('Form telah direset.', 'info'); };
+
+function resetForm(){
+  $('fTanggal').value = '';
+  $('fKendaraan').value = '';
+  $('fDaerah').value = '';
+  $('fCatatan').value = '';
+  editId = null;
+  $('formTitle').textContent = 'Tambah Jadwal Baru';
+  $('saveBtn').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Simpan Jadwal`;
+}
+
+window.editData = (id) => {
+  if(!isAdmin){ toast('Silakan login sebagai admin.', 'error'); openLogin(); return; }
+  const item = schedules.find(s => s.id === id);
+  if(!item) return;
+  $('fTanggal').value = item.tanggal || '';
+  $('fKendaraan').value = item.kendaraan || '';
+  $('fDaerah').value = item.daerah || '';
+  $('fCatatan').value = item.catatan || '';
+  editId = id;
+  $('formTitle').textContent = 'Edit Jadwal';
+  $('saveBtn').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Perbarui Jadwal`;
+  switchTab('kelola');
+  window.scrollTo({ top:0, behavior:'smooth' });
+};
+
+window.hapusData = (id) => {
+  if(!isAdmin){ toast('Silakan login sebagai admin.', 'error'); openLogin(); return; }
+  if(!confirm('Hapus jadwal ini secara permanen?')) return;
+  schedules = schedules.filter(s => s.id !== id);
+  toast('Jadwal telah dihapus.', 'success');
+  save();
+};
+
+/* ==================== SEARCH & SORT ==================== */
+$('searchInput').addEventListener('input', renderList);
+$('sortSelect').addEventListener('change', renderList);
+
+/* ==================== AUTH ==================== */
+function openLogin(){
+  $('loginModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => $('username').focus(), 200);
+}
+function closeModal(){
+  $('loginModal').classList.remove('active');
+  document.body.style.overflow = '';
+  $('username').value = '';
+  $('password').value = '';
+  $('password').type = 'password';
+  $('doLoginBtn').disabled = false;
+  $('doLoginBtn').classList.remove('loading');
+}
+
+$('loginBtn').onclick = openLogin;
+$('closeModalBtn').onclick = closeModal;
+$('loginModal').addEventListener('click', e => {
+  if(e.target === $('loginModal')) closeModal();
+});
+
+$('pwToggle').onclick = () => {
+  const p = $('password');
+  p.type = p.type === 'password' ? 'text' : 'password';
+};
+
+$('authForm').addEventListener('submit', e => {
+  e.preventDefault();
+  doLogin();
+});
+
+function doLogin(){
+  const u = $('username').value.trim();
+  const p = $('password').value;
+  const btn = $('doLoginBtn');
+
+  if(!u || !p){
+    toast('Username dan password wajib diisi.', 'error');
+    return;
+  }
+
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  setTimeout(() => {
+    if(u !== ADMIN_USER || p !== ADMIN_PASS){
+      toast('Kredensial tidak valid. Coba lagi.', 'error');
+      btn.classList.remove('loading');
+      btn.disabled = false;
+      return;
+    }
+    isAdmin = true;
+    closeModal();
+    render();
+    toast('Selamat datang, Administrator.', 'success');
+  }, 400);
+}
+
+$('logoutBtn').onclick = () => {
+  isAdmin = false;
+  resetForm();
+  render();
+  toast('Anda telah keluar dari sesi admin.', 'info');
+};
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && $('loginModal').classList.contains('active')){
+    closeModal();
+  }
+});
+
+/* ==================== INIT ==================== */
+todayChip();
+render();
+</script>
+</body>
+</html>
