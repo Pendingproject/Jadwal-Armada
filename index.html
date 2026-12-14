@@ -11,654 +11,402 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-
 :root{
-  --bg:#0a0e17; --bg-elev:#0e1420; --surface:#121a28; --surface-2:#182132; --surface-3:#1e2a40;
-  --line:#1f2b40; --line-strong:#2a3954;
-  --text:#e6ebf5; --text-2:#a8b3c7; --text-3:#6b7891;
-  --brand:#2f6fed; --brand-hover:#4a86ff; --brand-soft:rgba(47,111,237,.12); --brand-ring:rgba(47,111,237,.28);
-  --accent:#f5a524; --accent-hover:#ffb947; --accent-soft:rgba(245,165,36,.12);
-  --success:#17b26a; --success-soft:rgba(23,178,106,.12);
-  --danger:#e5484d; --danger-soft:rgba(229,72,77,.12);
-  --r-sm:6px; --r-md:10px; --r-lg:14px; --r-xl:18px;
-  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
-  --shadow-md:0 4px 12px rgba(0,0,0,.35);
-  --shadow-lg:0 16px 40px rgba(0,0,0,.45);
-  --shadow-xl:0 24px 64px rgba(0,0,0,.55);
+  --bg:#070b12; --bg-elev:#0c121e; --surface:#111a2a; --surface-2:#172136; --surface-3:#1e2b45;
+  --line:#1d2942; --line-strong:#2a3a5c;
+  --text:#eaf0fb; --text-2:#a5b2ca; --text-3:#68788f;
+  --brand:#3b82f6; --brand-hover:#5b96ff; --brand-soft:rgba(59,130,246,.13); --brand-ring:rgba(59,130,246,.3);
+  --accent:#f5a524; --accent-hover:#ffba45; --accent-soft:rgba(245,165,36,.13);
+  --success:#10b981; --success-soft:rgba(16,185,129,.13);
+  --danger:#ef4444; --danger-soft:rgba(239,68,68,.13);
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:22px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.35);
+  --shadow-md:0 6px 18px rgba(0,0,0,.4);
+  --shadow-lg:0 18px 44px rgba(0,0,0,.5);
+  --shadow-xl:0 28px 72px rgba(0,0,0,.6);
+  --shadow-glow:0 0 0 1px rgba(59,130,246,.15), 0 8px 32px rgba(59,130,246,.14);
   --font-body:'Inter',system-ui,-apple-system,sans-serif;
   --font-display:'Plus Jakarta Sans','Inter',sans-serif;
   --safe-top:env(safe-area-inset-top,0px);
   --safe-bottom:env(safe-area-inset-bottom,0px);
+  --ease:cubic-bezier(.16,1,.3,1);
 }
 [data-theme="light"]{
-  --bg:#f7f8fa; --bg-elev:#ffffff; --surface:#ffffff; --surface-2:#f3f5f9; --surface-3:#e9edf4;
-  --line:#e3e8f0; --line-strong:#d3dae6;
-  --text:#0e1520; --text-2:#4d5a70; --text-3:#8491a8;
-  --brand:#1e5ee0; --brand-hover:#1750c4; --brand-soft:rgba(30,94,224,.08); --brand-ring:rgba(30,94,224,.2);
-  --accent:#d99000; --accent-hover:#bf7f00; --accent-soft:rgba(217,144,0,.1);
-  --success:#17b26a; --success-soft:rgba(23,178,106,.1);
-  --danger:#e5484d; --danger-soft:rgba(229,72,77,.1);
-  --shadow-sm:0 1px 2px rgba(15,23,42,.06);
-  --shadow-md:0 4px 12px rgba(15,23,42,.08);
-  --shadow-lg:0 16px 40px rgba(15,23,42,.12);
-  --shadow-xl:0 24px 64px rgba(15,23,42,.18);
+  --bg:#f6f8fc; --bg-elev:#ffffff; --surface:#ffffff; --surface-2:#f3f6fb; --surface-3:#e8eef7;
+  --line:#e4eaf3; --line-strong:#d0dae8;
+  --text:#0e1520; --text-2:#495a72; --text-3:#7d8ba3;
+  --brand:#1e5ee0; --brand-hover:#1849b8; --brand-soft:rgba(30,94,224,.09); --brand-ring:rgba(30,94,224,.22);
+  --accent:#c47f00; --accent-hover:#a86c00; --accent-soft:rgba(196,127,0,.1);
+  --success:#0e9f6e; --success-soft:rgba(14,159,110,.1);
+  --danger:#dc2626; --danger-soft:rgba(220,38,38,.1);
+  --shadow-sm:0 1px 3px rgba(15,23,42,.07);
+  --shadow-md:0 6px 18px rgba(15,23,42,.09);
+  --shadow-lg:0 18px 44px rgba(15,23,42,.13);
+  --shadow-xl:0 28px 72px rgba(15,23,42,.2);
+  --shadow-glow:0 0 0 1px rgba(30,94,224,.1), 0 8px 32px rgba(30,94,224,.1);
 }
-
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{
-  font-family:var(--font-body);background:var(--bg);color:var(--text);
-  min-height:100vh;min-height:100dvh;font-size:14px;line-height:1.5;
-  -webkit-font-smoothing:antialiased;
-  transition:background .25s,color .25s;
-  overflow-x:hidden;
-}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;min-height:100dvh;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s;overflow-x:hidden}
 ::selection{background:var(--brand-soft);color:var(--text)}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;-webkit-tap-highlight-color:transparent}
 input,textarea,select{font-family:inherit}
 svg{display:block;flex-shrink:0}
 img{max-width:100%;display:block}
 
-/* ==================== LOADER ==================== */
-#loader{
-  position:fixed;inset:0;z-index:9999;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:28px;
-  background:
-    radial-gradient(900px 500px at 50% 40%,rgba(47,111,237,.10),transparent 65%),
-    var(--bg);
-  transition:opacity .5s ease,visibility .5s ease;
-  overflow:hidden;padding:20px;
-}
+/* ========== SYNC BADGE ========== */
+.sync-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font-size:11px;font-weight:600;background:var(--surface-2);border:1px solid var(--line);border-radius:100px;color:var(--text-3);white-space:nowrap;transition:.2s}
+.sync-badge svg{width:12px;height:12px;stroke-width:2.5}
+.sync-badge.synced{background:var(--success-soft);color:var(--success);border-color:rgba(16,185,129,.28)}
+.sync-badge.syncing{background:var(--accent-soft);color:var(--accent);border-color:rgba(245,165,36,.28)}
+.sync-badge.syncing svg{animation:spin 1s linear infinite}
+.sync-badge.offline{background:var(--danger-soft);color:var(--danger);border-color:rgba(239,68,68,.28)}
+
+/* ========== RULES BANNER ========== */
+.rules-banner{display:none;padding:12px 16px;margin-bottom:20px;background:linear-gradient(135deg,rgba(239,68,68,.12),rgba(245,165,36,.08));border:1px solid rgba(239,68,68,.35);border-radius:var(--r-md);align-items:flex-start;gap:12px;animation:rowIn .3s var(--ease)}
+.rules-banner.show{display:flex}
+.rules-banner svg{width:20px;height:20px;color:var(--danger);flex:none;margin-top:2px;stroke-width:2}
+.rules-banner-content{flex:1;min-width:0}
+.rules-banner h4{font-size:13px;font-weight:700;color:var(--danger);margin-bottom:4px;letter-spacing:-.2px}
+.rules-banner p{font-size:12px;color:var(--text-2);line-height:1.5}
+.rules-banner code{background:var(--surface-3);padding:1px 6px;border-radius:4px;font-size:11px;color:var(--accent);font-family:ui-monospace,monospace}
+.rules-banner button{align-self:flex-start;padding:6px 10px;font-size:11px;font-weight:700;background:var(--danger-soft);color:var(--danger);border:1px solid rgba(239,68,68,.35);border-radius:var(--r-sm);white-space:nowrap;transition:.2s}
+.rules-banner button:hover{background:var(--danger);color:#fff}
+
+/* ========== LOADER ========== */
+#loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:radial-gradient(900px 500px at 50% 40%,rgba(59,130,246,.12),transparent 65%),var(--bg);transition:opacity .5s ease,visibility .5s ease;overflow:hidden;padding:20px}
 #loader.hide{opacity:0;visibility:hidden;pointer-events:none}
-#loader::before{
-  content:'';position:absolute;inset:0;
-  background-image:
-    linear-gradient(rgba(47,111,237,.05) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(47,111,237,.05) 1px,transparent 1px);
-  background-size:32px 32px;
-  mask-image:radial-gradient(circle at center,black 20%,transparent 70%);
-  -webkit-mask-image:radial-gradient(circle at center,black 20%,transparent 70%);
-  pointer-events:none;
-}
-
+#loader::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(59,130,246,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.05) 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(circle at center,black 20%,transparent 70%);-webkit-mask-image:radial-gradient(circle at center,black 20%,transparent 70%);pointer-events:none}
 .wheel-stage{position:relative;width:120px;height:120px;display:flex;align-items:center;justify-content:center;z-index:1}
-
-.wheel{
-  position:relative;width:120px;height:120px;border-radius:50%;
-  background:
-    radial-gradient(circle at 50% 50%,
-      #0a0e17 0%, #0a0e17 42%,
-      #1a2333 43%, #1a2333 55%,
-      #0d131f 56%, #0d131f 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(255,255,255,.05),
-    0 10px 30px rgba(0,0,0,.5),
-    0 0 0 1px var(--line-strong);
-  animation:spinWheel 1.4s linear infinite;
-  will-change:transform;
-  transform:translateZ(0);
-  backface-visibility:hidden;
-}
-.wheel::before{
-  content:'';position:absolute;inset:0;border-radius:50%;
-  background:repeating-conic-gradient(
-    from 0deg,
-    transparent 0deg 12deg,
-    rgba(245,165,36,.4) 12deg 14deg,
-    transparent 14deg 24deg
-  );
-  opacity:1;
-  mask:radial-gradient(circle, transparent 0 36%, black 36% 46%, transparent 46%);
-  -webkit-mask:radial-gradient(circle, transparent 0 36%, black 36% 46%, transparent 46%);
-}
-.wheel::after{
-  content:'';position:absolute;inset:22%;border-radius:50%;
-  background:conic-gradient(
-    from 0deg,
-    #1a2333 0deg 25deg, #2a3954 25deg 45deg,
-    #1a2333 45deg 70deg, #2a3954 70deg 90deg,
-    #1a2333 90deg 115deg, #2a3954 115deg 135deg,
-    #1a2333 135deg 160deg, #2a3954 160deg 180deg,
-    #1a2333 180deg 205deg, #2a3954 205deg 225deg,
-    #1a2333 225deg 250deg, #2a3954 250deg 270deg,
-    #1a2333 270deg 295deg, #2a3954 295deg 315deg,
-    #1a2333 315deg 340deg, #2a3954 340deg 360deg
-  );
-  box-shadow:inset 0 0 0 2px #0a0e17, inset 0 0 20px rgba(0,0,0,.6);
-}
-.wheel-hub{
-  position:absolute;inset:42%;border-radius:50%;
-  background:linear-gradient(135deg,var(--accent),#d48a10);
-  box-shadow:0 0 0 2px #0a0e17,0 0 18px rgba(245,165,36,.5),inset 0 -2px 4px rgba(0,0,0,.4);
-  z-index:2;
-  animation:pulseHub 1.4s ease-in-out infinite;
-  will-change:transform;
-}
-.wheel-shadow{
-  position:absolute;bottom:-14px;left:50%;
-  width:100px;height:10px;border-radius:50%;
-  background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%);
-  filter:blur(6px);z-index:0;
-  animation:shadowPulse 1.4s ease-in-out infinite alternate;
-}
-
-@keyframes spinWheel{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@keyframes shadowPulse{
-  from{opacity:.5;transform:translateX(-50%) scaleX(.9)}
-  to{opacity:.9;transform:translateX(-50%) scaleX(1.1)}
-}
+.wheel{position:relative;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#070b12 0%,#070b12 42%,#1a2333 43%,#1a2333 55%,#0d131f 56%,#0d131f 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 10px 30px rgba(0,0,0,.5),0 0 0 1px var(--line-strong);animation:spinWheel 1.4s linear infinite;will-change:transform}
+.wheel::before{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,transparent 0deg 12deg,rgba(245,165,36,.4) 12deg 14deg,transparent 14deg 24deg);mask:radial-gradient(circle,transparent 0 36%,black 36% 46%,transparent 46%);-webkit-mask:radial-gradient(circle,transparent 0 36%,black 36% 46%,transparent 46%)}
+.wheel::after{content:'';position:absolute;inset:22%;border-radius:50%;background:conic-gradient(from 0deg,#1a2333 0deg 25deg,#2a3954 25deg 45deg,#1a2333 45deg 70deg,#2a3954 70deg 90deg,#1a2333 90deg 115deg,#2a3954 115deg 135deg,#1a2333 135deg 160deg,#2a3954 160deg 180deg,#1a2333 180deg 205deg,#2a3954 205deg 225deg,#1a2333 225deg 250deg,#2a3954 250deg 270deg,#1a2333 270deg 295deg,#2a3954 295deg 315deg,#1a2333 315deg 340deg,#2a3954 340deg 360deg);box-shadow:inset 0 0 0 2px #070b12,inset 0 0 20px rgba(0,0,0,.6)}
+.wheel-hub{position:absolute;inset:42%;border-radius:50%;background:linear-gradient(135deg,var(--accent),#d48a10);box-shadow:0 0 0 2px #070b12,0 0 18px rgba(245,165,36,.5),inset 0 -2px 4px rgba(0,0,0,.4);z-index:2;animation:pulseHub 1.4s ease-in-out infinite;will-change:transform}
+.wheel-shadow{position:absolute;bottom:-14px;left:50%;width:100px;height:10px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%);filter:blur(6px);z-index:0;animation:shadowPulse 1.4s ease-in-out infinite alternate}
+@keyframes spinWheel{to{transform:rotate(360deg)}}
+@keyframes shadowPulse{from{opacity:.5;transform:translateX(-50%) scaleX(.9)}to{opacity:.9;transform:translateX(-50%) scaleX(1.1)}}
 @keyframes pulseHub{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes authIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes sheetIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
-@keyframes toastOut{to{opacity:0;transform:translateX(20px)}}
+@keyframes authIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes sheetIn{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateX(24px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-
+@keyframes rowIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(59,130,246,.5)}100%{box-shadow:0 0 0 12px rgba(59,130,246,0)}}
 .loader-text{text-align:center;z-index:1}
-.loader-text h2{
-  font-family:var(--font-display);font-size:14px;font-weight:700;
-  letter-spacing:.4px;text-transform:uppercase;color:var(--text);
-  margin-bottom:6px;
-}
+.loader-text h2{font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--text);margin-bottom:6px}
 .loader-text p{font-size:12px;color:var(--text-3);font-weight:500}
-
 .loader-progress{width:min(220px,80vw);display:flex;flex-direction:column;gap:10px;z-index:1}
 .loader-progress .track{height:2px;background:var(--surface-2);border-radius:100px;overflow:hidden}
-.loader-progress .fill{
-  height:100%;width:0%;
-  background:linear-gradient(90deg,var(--brand),var(--accent));
-  border-radius:100px;
-  transition:width .12s linear;
-}
-.loader-meta{
-  display:flex;align-items:center;justify-content:space-between;
-  font-size:11px;font-weight:600;color:var(--text-3);
-  letter-spacing:.4px;text-transform:uppercase;
-}
+.loader-progress .fill{height:100%;width:0%;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:100px}
+.loader-meta{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:600;color:var(--text-3);letter-spacing:.4px;text-transform:uppercase}
 .loader-meta .status{display:flex;align-items:center;gap:6px}
-.loader-meta .dot{
-  width:6px;height:6px;border-radius:50%;
-  background:var(--accent);box-shadow:0 0 8px var(--accent);
-  animation:blink 1.2s ease-in-out infinite;
-}
+.loader-meta .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:blink 1.2s ease-in-out infinite}
 
-/* ==================== APP ==================== */
-.app{
-  max-width:1200px;margin:0 auto;
-  padding:20px 24px 64px;
-  padding-top:calc(20px + var(--safe-top));
-  padding-bottom:calc(64px + var(--safe-bottom));
-}
-.topbar{
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:14px 20px;margin-bottom:24px;
-  background:var(--bg-elev);border:1px solid var(--line);
-  border-radius:var(--r-lg);box-shadow:var(--shadow-sm);
-}
+/* ========== APP ========== */
+.app{max-width:1200px;margin:0 auto;padding:20px 24px 64px;padding-top:calc(20px + var(--safe-top));padding-bottom:calc(64px + var(--safe-bottom))}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;margin-bottom:24px;background:var(--bg-elev);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);position:sticky;top:calc(12px + var(--safe-top));z-index:20;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
-.brand-mark{
-  width:36px;height:36px;flex:none;display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--brand),var(--brand-hover));
-  border-radius:var(--r-md);color:#fff;
-  box-shadow:0 2px 8px rgba(47,111,237,.35);
-}
+.brand-mark{width:38px;height:38px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand-hover));border-radius:var(--r-md);color:#fff;box-shadow:0 3px 12px rgba(59,130,246,.4);position:relative}
+.brand-mark::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.15),transparent);pointer-events:none}
 .brand-mark svg{width:20px;height:20px;stroke-width:2}
 .brand-text{line-height:1.2;min-width:0}
-.brand-text h1{
-  font-family:var(--font-display);font-size:15px;font-weight:800;letter-spacing:-.3px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
+.brand-text h1{font-family:var(--font-display);font-size:15px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand-text h1 span{color:var(--accent)}
 .brand-text p{font-size:11.5px;color:var(--text-3);font-weight:500;margin-top:2px}
-.topbar-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.topbar-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
 
-.role-chip{
-  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;
-  font-size:12px;font-weight:600;background:var(--surface-2);
-  border:1px solid var(--line);border-radius:100px;color:var(--text-2);
-  transition:.2s;white-space:nowrap;
-}
+.role-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font-size:12px;font-weight:600;background:var(--surface-2);border:1px solid var(--line);border-radius:100px;color:var(--text-2);transition:.2s;white-space:nowrap}
 .role-chip svg{width:14px;height:14px;stroke-width:2}
-.role-chip.admin{background:var(--success-soft);border-color:rgba(23,178,106,.25);color:var(--success)}
+.role-chip.admin{background:var(--success-soft);border-color:rgba(16,185,129,.28);color:var(--success)}
 
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  height:38px;padding:0 16px;font-size:13px;font-weight:600;
-  border-radius:var(--r-md);transition:background .15s,border-color .15s,transform .1s;
-  white-space:nowrap;letter-spacing:-.1px;min-height:40px;
-}
-.btn:active{transform:translateY(1px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;font-size:13px;font-weight:600;border-radius:var(--r-md);transition:all .2s var(--ease);white-space:nowrap;letter-spacing:-.1px;min-height:40px}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.65;cursor:not-allowed}
 .btn svg{width:15px;height:15px;stroke-width:2}
-.btn-primary{background:var(--brand);color:#fff;box-shadow:0 1px 2px rgba(47,111,237,.4),inset 0 1px 0 rgba(255,255,255,.1)}
-.btn-primary:hover{background:var(--brand-hover)}
-.btn-accent{background:var(--accent);color:#1a1200;box-shadow:0 1px 2px rgba(245,165,36,.3),inset 0 1px 0 rgba(255,255,255,.15)}
-.btn-accent:hover{background:var(--accent-hover)}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-hover));color:#fff;box-shadow:0 2px 8px rgba(59,130,246,.4),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn-primary:hover:not(:disabled){filter:brightness(1.08);box-shadow:0 4px 14px rgba(59,130,246,.5)}
+.btn-accent{background:linear-gradient(135deg,var(--accent),var(--accent-hover));color:#1a1200;box-shadow:0 2px 8px rgba(245,165,36,.35),inset 0 1px 0 rgba(255,255,255,.2)}
+.btn-accent:hover:not(:disabled){filter:brightness(1.06);box-shadow:0 4px 14px rgba(245,165,36,.45)}
 .btn-ghost{background:var(--surface-2);color:var(--text);border:1px solid var(--line)}
-.btn-ghost:hover{background:var(--surface-3);border-color:var(--line-strong)}
+.btn-ghost:hover:not(:disabled){background:var(--surface-3);border-color:var(--line-strong)}
 .btn-danger{background:var(--surface-2);color:var(--danger);border:1px solid var(--line)}
-.btn-danger:hover{background:var(--danger-soft);border-color:rgba(229,72,77,.3)}
-.btn-sm{height:32px;min-height:32px;padding:0 12px;font-size:12px;border-radius:8px}
+.btn-danger:hover:not(:disabled){background:var(--danger-soft);border-color:rgba(239,68,68,.35)}
+.btn-sm{height:34px;min-height:34px;padding:0 12px;font-size:12px;border-radius:9px}
 .btn-sm svg{width:13px;height:13px}
-.btn-icon{
-  width:38px;height:38px;min-width:38px;padding:0;
-  background:var(--surface-2);border:1px solid var(--line);
-  border-radius:var(--r-md);color:var(--text-2);
-  transition:.15s;display:grid;place-items:center;
-}
-.btn-icon:hover{background:var(--surface-3);color:var(--text);border-color:var(--line-strong)}
+.btn-icon{width:38px;height:38px;min-width:38px;padding:0;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);color:var(--text-2);transition:.2s var(--ease);display:grid;place-items:center}
+.btn-icon:hover{background:var(--surface-3);color:var(--text);border-color:var(--line-strong);transform:translateY(-1px)}
 .btn-icon svg{width:16px;height:16px;stroke-width:2}
 
-.page-header{
-  margin-bottom:20px;display:flex;align-items:flex-end;justify-content:space-between;
-  gap:16px;flex-wrap:wrap;
-}
-.page-header h2{
-  font-family:var(--font-display);font-size:clamp(18px,3vw,22px);
-  font-weight:800;letter-spacing:-.6px;color:var(--text);line-height:1.2;
-}
+.page-header{margin-bottom:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.page-header h2{font-family:var(--font-display);font-size:clamp(20px,3.2vw,24px);font-weight:800;letter-spacing:-.7px;color:var(--text);line-height:1.2}
 .page-header p{font-size:clamp(12px,2vw,13px);color:var(--text-3);margin-top:4px}
-.date-chip{
-  display:inline-flex;align-items:center;gap:8px;padding:7px 14px;
-  font-size:12px;font-weight:600;background:var(--surface);
-  border:1px solid var(--line);border-radius:100px;color:var(--text-2);
-  white-space:nowrap;
-}
+.date-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;font-size:12px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:100px;color:var(--text-2);white-space:nowrap}
 .date-chip svg{width:14px;height:14px;color:var(--accent);stroke-width:2}
 
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:24px}
-.kpi{
-  padding:16px 18px;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-lg);transition:.15s;
-}
-.kpi:hover{border-color:var(--line-strong);background:var(--surface-2)}
-.kpi-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.kpi-icon{
-  width:32px;height:32px;display:grid;place-items:center;
-  background:var(--brand-soft);border-radius:var(--r-sm);color:var(--brand);
-}
-.kpi-icon svg{width:16px;height:16px;stroke-width:2}
+/* ========== KPI ========== */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.kpi{padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);transition:all .3s var(--ease);display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;min-height:84px}
+.kpi::before{content:'';position:absolute;top:-40%;right:-30%;width:130px;height:130px;background:radial-gradient(circle,var(--brand-soft),transparent 70%);pointer-events:none;opacity:.8}
+.kpi:nth-child(2)::before{background:radial-gradient(circle,var(--accent-soft),transparent 70%)}
+.kpi:nth-child(3)::before{background:radial-gradient(circle,var(--success-soft),transparent 70%)}
+.kpi:nth-child(4)::before{background:radial-gradient(circle,var(--accent-soft),transparent 70%)}
+.kpi:hover{border-color:var(--line-strong);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.kpi-icon{width:44px;height:44px;flex:none;display:grid;place-items:center;background:var(--brand-soft);border-radius:12px;color:var(--brand);position:relative;z-index:1}
 .kpi:nth-child(2) .kpi-icon{background:var(--accent-soft);color:var(--accent)}
-.kpi:nth-child(3) .kpi-icon{background:var(--brand-soft);color:var(--brand)}
+.kpi:nth-child(3) .kpi-icon{background:var(--success-soft);color:var(--success)}
 .kpi:nth-child(4) .kpi-icon{background:var(--accent-soft);color:var(--accent)}
-.kpi-trend{font-size:11px;font-weight:600;color:var(--text-3);padding:3px 8px;background:var(--surface-2);border-radius:100px}
-.kpi-value{
-  font-family:var(--font-display);font-size:clamp(22px,4vw,26px);
-  font-weight:800;letter-spacing:-.8px;color:var(--text);line-height:1;
-}
-.kpi-label{
-  font-size:11.5px;color:var(--text-3);font-weight:600;
-  margin-top:6px;text-transform:uppercase;letter-spacing:.6px;
-}
+.kpi-icon svg{width:20px;height:20px;stroke-width:2}
+.kpi-info{flex:1;min-width:0;position:relative;z-index:1}
+.kpi-value{font-family:var(--font-display);font-size:clamp(20px,3.6vw,24px);font-weight:800;letter-spacing:-.7px;color:var(--text);line-height:1.1}
+.kpi-label{font-size:11px;color:var(--text-3);font-weight:600;margin-top:3px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.tabs{
-  display:inline-flex;gap:2px;padding:3px;background:var(--surface);
-  border:1px solid var(--line);border-radius:var(--r-md);
-  margin-bottom:20px;max-width:100%;overflow-x:auto;
-  scrollbar-width:none;
-}
+/* ========== STATUS BADGE ========== */
+.status-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:100px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;border:1px solid}
+.status-badge::before{content:'';width:6px;height:6px;border-radius:50%;flex:none}
+.status-badge.scheduled{background:rgba(59,130,246,.12);color:var(--brand);border-color:rgba(59,130,246,.3)}
+.status-badge.scheduled::before{background:var(--brand);box-shadow:0 0 6px var(--brand)}
+.status-badge.progress{background:var(--accent-soft);color:var(--accent);border-color:rgba(245,165,36,.35)}
+.status-badge.progress::before{background:var(--accent);box-shadow:0 0 6px var(--accent);animation:blink 1.2s ease-in-out infinite}
+.status-badge.done{background:var(--success-soft);color:var(--success);border-color:rgba(16,185,129,.35)}
+.status-badge.done::before{background:var(--success);box-shadow:0 0 6px var(--success)}
+
+/* ========== TABS ========== */
+.tabs{display:inline-flex;gap:3px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:20px;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{
-  padding:8px 16px;font-size:13px;font-weight:600;color:var(--text-3);
-  border-radius:7px;transition:.15s;display:flex;align-items:center;gap:7px;
-  white-space:nowrap;
-}
+.tab{padding:9px 16px;font-size:13px;font-weight:600;color:var(--text-3);border-radius:9px;transition:.2s var(--ease);display:flex;align-items:center;gap:7px;white-space:nowrap}
 .tab svg{width:14px;height:14px;stroke-width:2}
 .tab:hover{color:var(--text)}
-.tab.active{background:var(--surface-3);color:var(--text)}
+.tab.active{background:var(--surface-3);color:var(--text);box-shadow:var(--shadow-sm)}
 
-.panel{
-  background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-lg);box-shadow:var(--shadow-sm);
-  overflow:hidden;margin-bottom:16px;
-}
-.panel-head{
-  padding:16px 20px;border-bottom:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;flex-wrap:wrap;
-}
-.panel-head h3{
-  font-family:var(--font-display);font-size:14px;font-weight:700;
-  letter-spacing:-.2px;display:flex;align-items:center;gap:8px;
-}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:16px;animation:rowIn .3s var(--ease)}
+.panel-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.panel-head h3{font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
 .panel-head h3 svg{width:16px;height:16px;color:var(--text-3);stroke-width:2}
 .panel-body{padding:20px}
 
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group{display:flex;flex-direction:column;gap:7px}
 .form-group.full{grid-column:1/-1}
 label{font-size:12px;font-weight:600;color:var(--text-2);letter-spacing:-.1px}
-.field{
-  height:40px;padding:0 12px;background:var(--bg-elev);
-  border:1px solid var(--line-strong);border-radius:var(--r-md);
-  color:var(--text);font-size:14px;transition:.15s;outline:none;width:100%;
-}
+.field{height:42px;padding:0 12px;background:var(--bg-elev);border:1.5px solid var(--line-strong);border-radius:var(--r-md);color:var(--text);font-size:14px;transition:.2s var(--ease);outline:none;width:100%}
 .field:hover{border-color:var(--text-3)}
-.field:focus{
-  border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft);background:var(--surface);
-}
+.field:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft);background:var(--surface)}
 .field::placeholder{color:var(--text-3)}
-textarea.field{height:auto;min-height:76px;padding:10px 12px;resize:vertical;line-height:1.5}
+select.field{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2368788f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+textarea.field{height:auto;min-height:80px;padding:10px 12px;resize:vertical;line-height:1.55}
 .field[type="date"]{color-scheme:dark}
 [data-theme="light"] .field[type="date"]{color-scheme:light}
 
+.status-picker{display:flex;gap:8px;flex-wrap:wrap}
+.status-picker label{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--bg-elev);border:1.5px solid var(--line-strong);border-radius:var(--r-md);cursor:pointer;transition:.2s var(--ease);font-size:13px;font-weight:600;color:var(--text-2);flex:1;min-width:100px}
+.status-picker label:hover{border-color:var(--text-3);color:var(--text);transform:translateY(-1px)}
+.status-picker input[type="radio"]{display:none}
+.status-picker label::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--text-3);flex:none;transition:.2s}
+.status-picker label.opt-scheduled::before{background:var(--brand)}
+.status-picker label.opt-progress::before{background:var(--accent)}
+.status-picker label.opt-done::before{background:var(--success)}
+.status-picker label:has(input[value="scheduled"]:checked){border-color:var(--brand);background:rgba(59,130,246,.1);color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.status-picker label:has(input[value="progress"]:checked){border-color:var(--accent);background:var(--accent-soft);color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.status-picker label:has(input[value="done"]:checked){border-color:var(--success);background:var(--success-soft);color:var(--success);box-shadow:0 0 0 3px var(--success-soft)}
+
 .toolbar-row{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.search-input-wrap{flex:1;min-width:240px;position:relative}
-.search-input-wrap svg{
-  position:absolute;left:12px;top:50%;transform:translateY(-50%);
-  width:15px;height:15px;color:var(--text-3);pointer-events:none;stroke-width:2;
-}
-.search-input-wrap input{
-  width:100%;height:40px;padding:0 12px 0 36px;background:var(--bg-elev);
-  border:1px solid var(--line-strong);border-radius:var(--r-md);
-  color:var(--text);font-size:14px;outline:none;transition:.15s;
-}
+.search-input-wrap{flex:1;min-width:200px;position:relative}
+.search-input-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--text-3);pointer-events:none;stroke-width:2}
+.search-input-wrap input{width:100%;height:42px;padding:0 12px 0 38px;background:var(--bg-elev);border:1.5px solid var(--line-strong);border-radius:var(--r-md);color:var(--text);font-size:14px;outline:none;transition:.2s var(--ease)}
 .search-input-wrap input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
 .search-input-wrap input::placeholder{color:var(--text-3)}
-
-.filter-select{
-  height:40px;padding:0 32px 0 12px;background:var(--bg-elev);
-  border:1px solid var(--line-strong);border-radius:var(--r-md);
-  color:var(--text);font-size:13px;font-weight:500;
-  cursor:pointer;outline:none;transition:.15s;appearance:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7891' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 12px center;
-}
+.filter-select{height:42px;padding:0 34px 0 12px;background:var(--bg-elev);border:1.5px solid var(--line-strong);border-radius:var(--r-md);color:var(--text);font-size:13px;font-weight:500;cursor:pointer;outline:none;transition:.2s var(--ease);appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2368788f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;min-width:140px}
 .filter-select:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
 
-.schedule-list{display:flex;flex-direction:column;gap:8px;padding:16px 20px}
-.row{
-  display:flex;align-items:center;gap:16px;padding:14px 16px;
-  background:var(--bg-elev);border:1px solid var(--line);
-  border-radius:var(--r-md);transition:border-color .15s,background .15s;
-}
-.row:hover{border-color:var(--line-strong);background:var(--surface-2)}
-.row-date{
-  flex:none;width:52px;height:52px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:var(--surface-2);border:1px solid var(--line-strong);
-  border-radius:var(--r-md);line-height:1;position:relative;overflow:hidden;
-}
-.row-date::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);
-}
-.row-date .d{
-  font-family:var(--font-display);font-size:20px;font-weight:800;
-  letter-spacing:-.5px;color:var(--text);margin-top:2px;
-}
-.row-date .m{
-  font-size:9.5px;font-weight:700;color:var(--text-3);
-  text-transform:uppercase;letter-spacing:.5px;margin-top:2px;
-}
+/* ========== SCHEDULE ROWS ========== */
+.schedule-list{display:flex;flex-direction:column;gap:9px;padding:16px 20px}
+.row{display:flex;align-items:center;gap:16px;padding:14px 16px;background:var(--bg-elev);border:1px solid var(--line);border-radius:var(--r-md);transition:all .22s var(--ease);position:relative;overflow:hidden;cursor:pointer;animation:rowIn .3s var(--ease)}
+.row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand)}
+.row.status-progress::before{background:var(--accent)}
+.row.status-done::before{background:var(--success)}
+.row:hover{border-color:var(--line-strong);background:var(--surface-2);transform:translateX(2px);box-shadow:var(--shadow-sm)}
+.row:active{transform:scale(.995)}
+.row-date{flex:none;width:54px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:var(--r-md);line-height:1;position:relative;overflow:hidden}
+.row-date::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)}
+.row-date .d{font-family:var(--font-display);font-size:21px;font-weight:800;letter-spacing:-.5px;color:var(--text);margin-top:2px}
+.row-date .m{font-size:9.5px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
 .row-main{flex:1;min-width:0}
 .row-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .row-title strong{font-size:13.5px;font-weight:600;color:var(--text);letter-spacing:-.1px}
-.badge{
-  display:inline-flex;align-items:center;gap:4px;padding:2px 8px;
-  font-size:10.5px;font-weight:700;text-transform:uppercase;
-  letter-spacing:.4px;border-radius:100px;
-}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;border-radius:100px}
 .badge-day{background:var(--accent-soft);color:var(--accent)}
 .row-meta{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--text-2)}
 .row-meta span{display:inline-flex;align-items:center;gap:6px}
 .row-meta svg{width:14px;height:14px;color:var(--text-3);flex:none;stroke-width:2}
 .row-meta b{color:var(--text);font-weight:600}
-.row-note{
-  margin-top:10px;padding:8px 12px;background:var(--surface-2);
-  border-left:2px solid var(--brand);border-radius:6px;
-  font-size:12.5px;color:var(--text-2);line-height:1.5;
-}
+.row-note{margin-top:10px;padding:8px 12px;background:var(--surface-2);border-left:2px solid var(--brand);border-radius:6px;font-size:12.5px;color:var(--text-2);line-height:1.5}
 .row-note svg{display:inline-block;vertical-align:-2px;width:13px;height:13px;margin-right:4px;color:var(--text-3)}
-.row-actions{display:flex;gap:4px;flex:none}
-.action-btn{
-  width:36px;height:36px;min-width:36px;display:grid;place-items:center;
-  border-radius:var(--r-sm);background:transparent;color:var(--text-3);
-  border:1px solid transparent;transition:.15s;
-}
+.row-actions{display:flex;gap:4px;flex:none;align-items:center}
+
+.status-quick{display:flex;gap:4px;align-items:center;padding-right:8px;margin-right:4px;border-right:1px solid var(--line)}
+.status-quick-btn{width:28px;height:28px;display:grid;place-items:center;border-radius:7px;background:var(--surface-2);color:var(--text-3);border:1px solid var(--line);transition:.2s var(--ease);font-size:10px;font-weight:700}
+.status-quick-btn:hover{transform:scale(1.12)}
+.status-quick-btn.q-scheduled:hover,.status-quick-btn.q-scheduled.active{background:rgba(59,130,246,.18);color:var(--brand);border-color:var(--brand)}
+.status-quick-btn.q-progress:hover,.status-quick-btn.q-progress.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.status-quick-btn.q-done:hover,.status-quick-btn.q-done.active{background:var(--success-soft);color:var(--success);border-color:var(--success)}
+
+.action-btn{width:36px;height:36px;min-width:36px;display:grid;place-items:center;border-radius:var(--r-sm);background:transparent;color:var(--text-3);border:1px solid transparent;transition:.2s var(--ease)}
 .action-btn svg{width:14px;height:14px;stroke-width:2}
-.action-btn.edit:hover{background:var(--brand-soft);color:var(--brand);border-color:rgba(47,111,237,.2)}
-.action-btn.del:hover{background:var(--danger-soft);color:var(--danger);border-color:rgba(229,72,77,.2)}
+.action-btn.edit:hover{background:var(--brand-soft);color:var(--brand);border-color:rgba(59,130,246,.25)}
+.action-btn.del:hover{background:var(--danger-soft);color:var(--danger);border-color:rgba(239,68,68,.25)}
 
 .empty{text-align:center;padding:64px 24px}
-.empty svg{width:48px;height:48px;color:var(--text-3);margin:0 auto 16px;stroke-width:1.5;opacity:.5}
-.empty h4{
-  font-family:var(--font-display);font-size:14px;font-weight:700;
-  color:var(--text);margin-bottom:6px;letter-spacing:-.2px;
-}
+.empty svg{width:52px;height:52px;color:var(--text-3);margin:0 auto 16px;stroke-width:1.5;opacity:.45}
+.empty h4{font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px;letter-spacing:-.2px}
 .empty p{font-size:13px;color:var(--text-3);max-width:340px;margin:0 auto;line-height:1.6}
 
-/* ==================== MODAL SIGN IN ==================== */
-.modal-bg{
-  position:fixed;inset:0;background:rgba(4,8,15,.75);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  display:none;align-items:center;justify-content:center;
-  padding:20px;z-index:100;overflow-y:auto;
-}
-.modal-bg.active{display:flex;animation:fadeIn .2s ease}
+/* ========== MODAL ========== */
+.modal-bg{position:fixed;inset:0;background:rgba(3,6,12,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;z-index:100;overflow-y:auto}
+.modal-bg.active{display:flex;animation:fadeIn .22s ease}
 
-.modal-auth{
-  display:grid;grid-template-columns:1fr 1.05fr;
-  width:100%;max-width:840px;background:var(--bg-elev);
-  border:1px solid var(--line-strong);border-radius:var(--r-xl);
-  overflow:hidden;box-shadow:var(--shadow-xl);
-  animation:authIn .28s cubic-bezier(.16,1,.3,1);
-  max-height:calc(100vh - 40px);
-}
-
-.auth-brand{
-  padding:36px 32px;
-  background:
-    radial-gradient(500px 400px at 20% 20%,rgba(47,111,237,.18),transparent 60%),
-    radial-gradient(400px 300px at 90% 90%,rgba(245,165,36,.10),transparent 60%),
-    linear-gradient(160deg,#0e1420 0%,#121a28 100%);
-  border-right:1px solid var(--line);
-  display:flex;flex-direction:column;justify-content:space-between;
-  position:relative;overflow:hidden;
-}
-[data-theme="light"] .auth-brand{
-  background:
-    radial-gradient(500px 400px at 20% 20%,rgba(30,94,224,.12),transparent 60%),
-    radial-gradient(400px 300px at 90% 90%,rgba(217,144,0,.08),transparent 60%),
-    linear-gradient(160deg,#eef3ff 0%,#f7f9ff 100%);
-}
-.auth-brand::before{
-  content:'';position:absolute;inset:0;
-  background-image:
-    linear-gradient(rgba(47,111,237,.06) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(47,111,237,.06) 1px,transparent 1px);
-  background-size:24px 24px;
-  mask-image:radial-gradient(circle at 30% 30%,black 10%,transparent 70%);
-  -webkit-mask-image:radial-gradient(circle at 30% 30%,black 10%,transparent 70%);
-  pointer-events:none;
-}
+.modal-auth{display:grid;grid-template-columns:1fr 1.05fr;width:100%;max-width:800px;background:var(--bg-elev);border:1px solid var(--line-strong);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow-xl);animation:authIn .32s var(--ease);max-height:calc(100vh - 40px)}
+.auth-brand{padding:36px 32px;background:radial-gradient(500px 400px at 20% 20%,rgba(59,130,246,.2),transparent 60%),radial-gradient(400px 300px at 90% 90%,rgba(245,165,36,.12),transparent 60%),linear-gradient(160deg,#0c121e 0%,#111a2a 100%);border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+[data-theme="light"] .auth-brand{background:radial-gradient(500px 400px at 20% 20%,rgba(30,94,224,.14),transparent 60%),radial-gradient(400px 300px at 90% 90%,rgba(196,127,0,.1),transparent 60%),linear-gradient(160deg,#eef3ff 0%,#f7f9ff 100%)}
+.auth-brand::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(59,130,246,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.06) 1px,transparent 1px);background-size:24px 24px;mask-image:radial-gradient(circle at 30% 30%,black 10%,transparent 70%);-webkit-mask-image:radial-gradient(circle at 30% 30%,black 10%,transparent 70%);pointer-events:none}
 .auth-brand-content{position:relative;z-index:1}
-.auth-logo{
-  width:44px;height:44px;display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--brand),var(--brand-hover));
-  border-radius:12px;color:#fff;
-  box-shadow:0 4px 16px rgba(47,111,237,.4);margin-bottom:24px;
-}
+.auth-logo{width:46px;height:46px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand-hover));border-radius:13px;color:#fff;box-shadow:0 6px 20px rgba(59,130,246,.45);margin-bottom:24px}
 .auth-logo svg{width:24px;height:24px;stroke-width:2}
-.auth-brand h2{
-  font-family:var(--font-display);font-size:24px;font-weight:800;
-  letter-spacing:-.8px;color:var(--text);line-height:1.25;margin-bottom:10px;
-}
+.auth-brand h2{font-family:var(--font-display);font-size:24px;font-weight:800;letter-spacing:-.8px;color:var(--text);line-height:1.25;margin-bottom:10px}
 .auth-brand h2 span{color:var(--accent)}
 .auth-brand p{font-size:13px;color:var(--text-2);line-height:1.6;font-weight:500;margin-bottom:28px}
 .auth-features{display:flex;flex-direction:column;gap:12px}
-.auth-feature{
-  display:flex;align-items:flex-start;gap:10px;
-  font-size:12.5px;color:var(--text-2);font-weight:500;line-height:1.5;
-}
-.auth-feature-icon{
-  width:22px;height:22px;flex:none;display:grid;place-items:center;
-  background:var(--brand-soft);color:var(--brand);border-radius:6px;
-}
+.auth-feature{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:var(--text-2);font-weight:500;line-height:1.5}
+.auth-feature-icon{width:24px;height:24px;flex:none;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);border-radius:7px}
 .auth-feature-icon svg{width:12px;height:12px;stroke-width:2.5}
-.auth-brand-footer{
-  position:relative;z-index:1;font-size:11px;color:var(--text-3);
-  font-weight:500;padding-top:20px;margin-top:24px;border-top:1px solid var(--line);
-}
+.auth-brand-footer{position:relative;z-index:1;font-size:11px;color:var(--text-3);font-weight:500;padding-top:20px;margin-top:24px;border-top:1px solid var(--line)}
 .auth-brand-footer strong{color:var(--text-2);font-weight:600}
-
-.auth-form{
-  padding:36px 32px;display:flex;flex-direction:column;
-  overflow-y:auto;position:relative;
-}
-.auth-close{
-  position:absolute;top:16px;right:16px;width:32px;height:32px;
-  display:grid;place-items:center;border-radius:var(--r-sm);
-  color:var(--text-3);transition:.15s;z-index:2;
-}
+.auth-form{padding:36px 32px;display:flex;flex-direction:column;overflow-y:auto;position:relative}
+.auth-close{position:absolute;top:16px;right:16px;width:34px;height:34px;display:grid;place-items:center;border-radius:var(--r-sm);color:var(--text-3);transition:.2s var(--ease);z-index:2}
 .auth-close:hover{background:var(--surface-2);color:var(--text)}
-.auth-close svg{width:16px;height:16px;stroke-width:2}
-
+.auth-close svg{width:17px;height:17px;stroke-width:2}
 .auth-header{margin-bottom:24px}
-.auth-header h3{
-  font-family:var(--font-display);font-size:20px;font-weight:800;
-  letter-spacing:-.5px;color:var(--text);margin-bottom:6px;
-}
+.auth-header h3{font-family:var(--font-display);font-size:20px;font-weight:800;letter-spacing:-.5px;color:var(--text);margin-bottom:6px}
 .auth-header p{font-size:13px;color:var(--text-3);line-height:1.5}
-
 .auth-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
 .auth-field label{font-size:12px;font-weight:600;color:var(--text-2);letter-spacing:-.1px}
 .auth-input-wrap{position:relative}
-.auth-input-icon{
-  position:absolute;left:12px;top:50%;transform:translateY(-50%);
-  width:15px;height:15px;color:var(--text-3);pointer-events:none;
-  stroke-width:2;transition:color .15s;
-}
+.auth-input-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--text-3);pointer-events:none;stroke-width:2;transition:color .2s}
 .auth-input-wrap:focus-within .auth-input-icon{color:var(--brand)}
-.auth-input{
-  width:100%;height:44px;padding:0 12px 0 38px;
-  background:var(--surface);border:1.5px solid var(--line-strong);
-  border-radius:var(--r-md);color:var(--text);font-size:14px;font-weight:500;
-  outline:none;transition:.15s;
-}
+.auth-input{width:100%;height:46px;padding:0 12px 0 38px;background:var(--surface);border:1.5px solid var(--line-strong);border-radius:var(--r-md);color:var(--text);font-size:14px;font-weight:500;outline:none;transition:.2s var(--ease)}
 .auth-input:hover{border-color:var(--text-3)}
-.auth-input:focus{
-  border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-ring);background:var(--bg-elev);
-}
+.auth-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-ring);background:var(--bg-elev)}
 .auth-input::placeholder{color:var(--text-3);font-weight:400}
-.auth-input.pw{padding-right:44px}
-
-.auth-pw-toggle{
-  position:absolute;right:8px;top:50%;transform:translateY(-50%);
-  width:32px;height:32px;display:grid;place-items:center;
-  border-radius:var(--r-sm);color:var(--text-3);transition:.15s;
-}
+.auth-input.pw{padding-right:46px}
+.auth-pw-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;border-radius:var(--r-sm);color:var(--text-3);transition:.2s}
 .auth-pw-toggle:hover{background:var(--surface-2);color:var(--text)}
 .auth-pw-toggle svg{width:16px;height:16px;stroke-width:2}
-
-.auth-row{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:20px;flex-wrap:wrap;gap:8px;
-}
-.auth-checkbox{
-  display:flex;align-items:center;gap:7px;font-size:12.5px;
-  color:var(--text-2);font-weight:500;cursor:pointer;user-select:none;
-}
+.auth-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:8px}
+.auth-checkbox{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-2);font-weight:500;cursor:pointer;user-select:none}
 .auth-checkbox input{width:15px;height:15px;accent-color:var(--brand);cursor:pointer}
-.auth-link{font-size:12.5px;font-weight:600;color:var(--brand);transition:.15s}
+.auth-link{font-size:12.5px;font-weight:600;color:var(--brand);transition:.2s}
 .auth-link:hover{color:var(--brand-hover);text-decoration:underline}
-
-.auth-submit{
-  width:100%;height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  background:var(--brand);color:#fff;border-radius:var(--r-md);
-  font-size:13.5px;font-weight:600;transition:.15s;
-  box-shadow:0 1px 2px rgba(47,111,237,.4),inset 0 1px 0 rgba(255,255,255,.1);
-  margin-bottom:20px;
-}
-.auth-submit:hover:not(:disabled){background:var(--brand-hover)}
-.auth-submit:active:not(:disabled){transform:translateY(1px)}
+.auth-submit{width:100%;height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--brand),var(--brand-hover));color:#fff;border-radius:var(--r-md);font-size:13.5px;font-weight:700;transition:.2s var(--ease);box-shadow:0 2px 10px rgba(59,130,246,.4),inset 0 1px 0 rgba(255,255,255,.12);margin-top:6px}
+.auth-submit:hover:not(:disabled){filter:brightness(1.08);box-shadow:0 4px 16px rgba(59,130,246,.5)}
+.auth-submit:active:not(:disabled){transform:scale(.98)}
 .auth-submit:disabled{opacity:.7;cursor:not-allowed}
 .auth-submit svg{width:16px;height:16px;stroke-width:2}
-.auth-submit.loading svg{animation:spin 0.8s linear infinite}
+.auth-submit.loading svg{animation:spin .8s linear infinite}
 
-.auth-info{
-  padding:12px 14px;background:var(--surface-2);
-  border:1px solid var(--line);border-radius:var(--r-md);
-  display:flex;gap:10px;margin-top:auto;
-}
-.auth-info-icon{
-  width:28px;height:28px;flex:none;display:grid;place-items:center;
-  background:var(--accent-soft);color:var(--accent);border-radius:6px;
-}
-.auth-info-icon svg{width:14px;height:14px;stroke-width:2}
-.auth-info-body{flex:1;min-width:0}
-.auth-info-title{
-  font-size:11.5px;font-weight:700;color:var(--text);
-  margin-bottom:6px;letter-spacing:.2px;
-}
-.auth-info-row{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  font-size:11.5px;color:var(--text-3);padding:3px 0;flex-wrap:wrap;
-}
-.auth-info-row code{
-  background:var(--surface-3);padding:2px 7px;border-radius:4px;
-  font-family:ui-monospace,'SF Mono',Menlo,monospace;
-  font-size:11px;color:var(--accent);font-weight:600;word-break:break-all;
-}
+.modal-detail{width:100%;max-width:540px;background:var(--bg-elev);border:1px solid var(--line-strong);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow-xl);animation:authIn .32s var(--ease);position:relative;max-height:calc(100vh - 40px);display:flex;flex-direction:column}
+.detail-close{position:absolute;top:16px;right:16px;width:34px;height:34px;display:grid;place-items:center;border-radius:var(--r-sm);color:var(--text-3);transition:.2s var(--ease);z-index:2;background:rgba(0,0,0,.15);backdrop-filter:blur(4px)}
+.detail-close:hover{background:var(--surface-3);color:var(--text);transform:rotate(90deg)}
+.detail-close svg{width:18px;height:18px;stroke-width:2}
+.detail-hero{padding:26px 24px 22px;background:radial-gradient(400px 200px at 0% 0%,var(--brand-soft),transparent 70%),radial-gradient(400px 200px at 100% 100%,var(--accent-soft),transparent 70%),var(--surface-2);border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;position:relative}
+.detail-hero-date{width:76px;height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg-elev);border:1.5px solid var(--line-strong);border-radius:var(--r-lg);line-height:1;flex:none;box-shadow:var(--shadow-md);position:relative;overflow:hidden}
+.detail-hero-date::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--brand),var(--accent))}
+.detail-hero-date .d{font-family:var(--font-display);font-size:30px;font-weight:800;letter-spacing:-1px;color:var(--text);margin-top:4px}
+.detail-hero-date .m{font-size:10.5px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.7px;margin-top:3px}
+.detail-hero-info{flex:1;min-width:0}
+.detail-hero-info .status-badge{margin-bottom:8px}
+.detail-hero-info h3{font-family:var(--font-display);font-size:18px;font-weight:800;letter-spacing:-.5px;color:var(--text);line-height:1.25;margin-bottom:4px}
+.detail-hero-info p{font-size:12.5px;color:var(--text-3);font-weight:500}
+.detail-body{padding:20px 24px;overflow-y:auto;flex:1}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.detail-item{padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);display:flex;align-items:center;gap:12px;transition:.2s}
+.detail-item:hover{border-color:var(--line-strong);background:var(--surface-2)}
+.detail-item-icon{width:38px;height:38px;flex:none;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);border-radius:10px}
+.detail-item:nth-child(2) .detail-item-icon{background:var(--accent-soft);color:var(--accent)}
+.detail-item-icon svg{width:18px;height:18px;stroke-width:2}
+.detail-item-content{min-width:0;flex:1}
+.detail-item-label{font-size:10.5px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.detail-item-value{font-size:14px;font-weight:700;color:var(--text);letter-spacing:-.2px;word-break:break-word}
+.detail-notes{padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:16px}
+.detail-notes-label{font-size:10.5px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.detail-notes-label svg{width:12px;height:12px;stroke-width:2}
+.detail-notes-content{font-size:13.5px;color:var(--text-2);line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.detail-notes-content.empty-note{color:var(--text-3);font-style:italic}
+.detail-status-block{padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md)}
+.detail-status-label{font-size:10.5px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.detail-status-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.detail-status-btn{padding:10px 8px;font-size:12px;font-weight:700;border-radius:var(--r-sm);background:var(--surface-2);border:1.5px solid var(--line-strong);color:var(--text-2);transition:.2s var(--ease);display:flex;align-items:center;justify-content:center;gap:6px}
+.detail-status-btn::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--text-3);transition:.2s}
+.detail-status-btn[data-status="scheduled"]::before{background:var(--brand)}
+.detail-status-btn[data-status="progress"]::before{background:var(--accent)}
+.detail-status-btn[data-status="done"]::before{background:var(--success)}
+.detail-status-btn:hover{transform:translateY(-1px);border-color:var(--text-3);color:var(--text)}
+.detail-status-btn.active[data-status="scheduled"]{background:rgba(59,130,246,.12);border-color:var(--brand);color:var(--brand)}
+.detail-status-btn.active[data-status="progress"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.detail-status-btn.active[data-status="done"]{background:var(--success-soft);border-color:var(--success);color:var(--success)}
+.detail-footer{padding:16px 24px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;background:var(--surface);flex-wrap:wrap}
+.detail-footer .btn{flex:0 0 auto}
 
-.toast-wrap{
-  position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;
-  gap:8px;z-index:200;max-width:calc(100vw - 40px);
-  padding-bottom:var(--safe-bottom);
-}
-.toast{
-  display:flex;align-items:center;gap:10px;padding:12px 16px;
-  background:var(--surface);border:1px solid var(--line-strong);
-  border-radius:var(--r-md);box-shadow:var(--shadow-md);
-  font-size:13px;font-weight:500;color:var(--text);
-  min-width:260px;max-width:380px;
-  animation:toastIn .22s cubic-bezier(.16,1,.3,1) both;
-}
-.toast.out{animation:toastOut .18s ease forwards}
-.toast svg{width:16px;height:16px;flex:none;stroke-width:2.2}
+/* ========== TOAST ========== */
+.toast-wrap{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:8px;z-index:200;max-width:calc(100vw - 40px);padding-bottom:var(--safe-bottom)}
+.toast{display:flex;align-items:center;gap:10px;padding:13px 16px;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-md);box-shadow:var(--shadow-lg);font-size:13px;font-weight:500;color:var(--text);min-width:260px;max-width:380px;animation:toastIn .25s var(--ease) both}
+.toast.out{animation:toastOut .2s ease forwards}
+.toast svg{width:17px;height:17px;flex:none;stroke-width:2.2}
+.toast.success{border-color:rgba(16,185,129,.4)}
 .toast.success svg{color:var(--success)}
+.toast.error{border-color:rgba(239,68,68,.4)}
 .toast.error svg{color:var(--danger)}
 .toast.info svg{color:var(--brand)}
 
-/* ==================== RESPONSIVE ==================== */
+/* ========== RESPONSIVE ========== */
 @media(max-width:900px){
   .app{padding:18px 20px 56px;padding-top:calc(18px + var(--safe-top))}
   .topbar{padding:12px 16px;margin-bottom:20px}
+  .kpi-grid{gap:12px}
 }
 @media(max-width:768px){
   .app{padding:16px 16px 48px;padding-top:calc(16px + var(--safe-top))}
-  .topbar{padding:12px 14px;border-radius:var(--r-md);gap:10px}
+  .topbar{padding:12px 14px;border-radius:var(--r-md);gap:10px;top:calc(8px + var(--safe-top))}
   .brand-text p{display:none}
   .brand-text h1{font-size:14px}
-  .brand-mark{width:34px;height:34px}
-  .kpi-grid{grid-template-columns:1fr 1fr;gap:10px}
-  .kpi{padding:14px 16px}
+  .brand-mark{width:36px;height:36px}
+  .kpi-grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .form-grid{grid-template-columns:1fr}
   .row{flex-wrap:wrap;gap:12px;padding:14px}
   .row-date{width:48px;height:48px}
   .row-date .d{font-size:18px}
-  .row-actions{width:100%;justify-content:flex-end;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+  .row-actions{width:100%;justify-content:flex-end;border-top:1px solid var(--line);padding-top:10px;margin-top:4px;align-items:center}
+  .status-quick{border-right:none;padding-right:0;margin-right:auto}
   .action-btn{width:40px;height:40px}
   .toolbar-row{flex-direction:column}
   .search-input-wrap{min-width:0;width:100%}
   .filter-select{width:100%}
   .btn span.txt{display:none}
-  .btn{padding:0 12px;width:38px;min-width:38px}
-  .btn-primary,.btn-danger{padding:0 10px;width:38px}
-  .btn-icon{width:38px;height:38px}
-  .page-header h2{font-size:18px}
+  .btn{padding:0 12px;width:42px;min-width:42px}
+  .btn-primary,.btn-danger{padding:0 10px;width:42px}
+  .btn-icon{width:42px;height:42px}
+  .page-header h2{font-size:19px}
   .date-chip{display:none}
   .wheel-stage{width:100px;height:100px}
   .wheel{width:100px;height:100px}
-
   .modal-auth{grid-template-columns:1fr;max-width:420px;max-height:calc(100vh - 32px)}
   .auth-brand{padding:24px 24px 20px;border-right:none;border-bottom:1px solid var(--line)}
   .auth-brand::before{display:none}
-  .auth-brand h2{font-size:18px;margin-bottom:8px}
+  .auth-brand h2{font-size:19px;margin-bottom:8px}
   .auth-brand p{font-size:12px;margin-bottom:0}
   .auth-features{display:none}
   .auth-brand-footer{display:none}
-  .auth-logo{width:38px;height:38px;margin-bottom:16px}
+  .auth-logo{width:40px;height:40px;margin-bottom:16px}
   .auth-logo svg{width:20px;height:20px}
   .auth-form{padding:24px}
   .auth-header h3{font-size:17px}
@@ -668,91 +416,114 @@ textarea.field{height:auto;min-height:76px;padding:10px 12px;resize:vertical;lin
   .topbar{padding:10px 12px;border-radius:var(--r-md);margin-bottom:16px}
   .brand{gap:10px}
   .brand-text h1{font-size:13px}
-  .brand-mark{width:32px;height:32px;border-radius:8px}
+  .brand-mark{width:34px;height:34px;border-radius:9px}
   .brand-mark svg{width:18px;height:18px}
   .topbar-actions{gap:6px}
   .role-chip{padding:5px 10px;font-size:11px}
   .role-chip span{display:none}
-  .kpi-grid{grid-template-columns:1fr;gap:8px}
-  .kpi{padding:12px 14px}
-  .kpi-value{font-size:22px}
-  .kpi-head{margin-bottom:8px}
+  .sync-badge{padding:5px 8px;font-size:10px}
+  .sync-badge span{display:none}
+  .kpi-grid{grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:20px}
+  .kpi{padding:12px 12px;gap:10px;min-height:66px;border-radius:13px}
+  .kpi-icon{width:36px;height:36px;border-radius:10px}
+  .kpi-icon svg{width:17px;height:17px}
+  .kpi-value{font-size:18px;letter-spacing:-.4px}
+  .kpi-label{font-size:9.5px;margin-top:2px;letter-spacing:.3px}
   .page-header{margin-bottom:16px}
-  .page-header h2{font-size:16px}
+  .page-header h2{font-size:17px}
   .tabs{margin-bottom:16px}
-  .tab{padding:7px 12px;font-size:12px}
+  .tab{padding:8px 13px;font-size:12px}
   .panel-head{padding:14px 16px}
   .panel-body{padding:16px}
   .schedule-list{padding:12px 16px}
   .row{padding:12px;gap:10px}
-  .row-date{width:44px;height:44px}
-  .row-date .d{font-size:16px}
+  .row-date{width:46px;height:46px}
+  .row-date .d{font-size:17px}
   .row-title strong{font-size:12.5px}
+  .row-title{gap:6px}
+  .status-badge{font-size:10px;padding:3px 8px}
   .row-meta{gap:10px;font-size:12px}
   .row-meta svg{width:13px;height:13px}
   .row-note{font-size:12px;padding:7px 10px}
   .empty{padding:48px 16px}
-  .empty svg{width:40px;height:40px}
+  .empty svg{width:42px;height:42px}
   .empty h4{font-size:13px}
   .empty p{font-size:12px}
-
+  .status-quick-btn{width:26px;height:26px;font-size:9px}
   .modal-bg{padding:12px;align-items:flex-end}
-  .modal-auth{
-    max-width:100%;max-height:92vh;
-    border-radius:var(--r-lg) var(--r-lg) 0 0;
-    animation:sheetIn .3s cubic-bezier(.16,1,.3,1);
-  }
+  .modal-auth{max-width:100%;max-height:92vh;border-radius:var(--r-lg) var(--r-lg) 0 0;animation:sheetIn .32s var(--ease)}
+  .modal-detail{max-width:100%;max-height:92vh;border-radius:var(--r-lg) var(--r-lg) 0 0;animation:sheetIn .32s var(--ease)}
   .auth-brand{padding:20px 20px 16px}
-  .auth-brand h2{font-size:16px}
-  .auth-logo{width:34px;height:34px;margin-bottom:12px;border-radius:8px}
+  .auth-brand h2{font-size:17px}
+  .auth-logo{width:36px;height:36px;margin-bottom:12px;border-radius:10px}
   .auth-logo svg{width:18px;height:18px}
   .auth-form{padding:20px}
   .auth-header{margin-bottom:20px}
   .auth-header h3{font-size:16px}
   .auth-header p{font-size:12px}
-  .auth-input{height:42px}
-  .auth-submit{height:42px;font-size:13px}
-  .auth-info-row{font-size:11px}
-  .auth-close{top:12px;right:12px;width:28px;height:28px}
-
+  .auth-input{height:44px}
+  .auth-submit{height:44px;font-size:13px}
+  .auth-close{top:12px;right:12px;width:30px;height:30px}
   .toast-wrap{left:12px;right:12px;bottom:12px}
   .toast{min-width:0;width:100%}
+  .status-picker label{padding:9px 10px;font-size:12px;min-width:80px}
+  .status-picker label::before{width:8px;height:8px}
+  .detail-hero{padding:20px 18px 18px;gap:14px}
+  .detail-hero-date{width:64px;height:64px}
+  .detail-hero-date .d{font-size:26px}
+  .detail-hero-date .m{font-size:9.5px}
+  .detail-hero-info h3{font-size:16px}
+  .detail-hero-info p{font-size:11.5px}
+  .detail-body{padding:16px 18px}
+  .detail-grid{gap:9px;margin-bottom:12px}
+  .detail-item{padding:11px 12px;gap:10px}
+  .detail-item-icon{width:34px;height:34px}
+  .detail-item-icon svg{width:16px;height:16px}
+  .detail-item-label{font-size:9.5px}
+  .detail-item-value{font-size:13px}
+  .detail-notes{padding:12px 14px;margin-bottom:12px}
+  .detail-notes-content{font-size:12.5px}
+  .detail-status-block{padding:12px 14px}
+  .detail-status-buttons{gap:6px}
+  .detail-status-btn{padding:9px 6px;font-size:11px}
+  .detail-footer{padding:14px 18px;gap:6px}
+  .detail-footer .btn{flex:1;min-width:0}
+}
+@media(max-width:360px){
+  .kpi{padding:10px}
+  .kpi-icon{width:32px;height:32px}
+  .kpi-icon svg{width:15px;height:15px}
+  .kpi-value{font-size:16px}
+  .kpi-label{font-size:9px}
 }
 @media(max-height:500px) and (orientation:landscape){
   .modal-bg{padding:8px;align-items:center}
-  .modal-auth{max-height:95vh;overflow-y:auto}
+  .modal-auth,.modal-detail{max-height:95vh;overflow-y:auto}
   .auth-brand{padding:16px 20px}
-  .auth-logo{width:32px;height:32px;margin-bottom:8px}
+  .auth-logo{width:34px;height:34px;margin-bottom:8px}
   .auth-brand h2{font-size:15px;margin-bottom:4px}
-  .auth-brand p{display:none}
-  .auth-brand-footer{display:none}
+  .auth-brand p,.auth-brand-footer{display:none}
   .auth-form{padding:16px 20px}
   .auth-header{margin-bottom:12px}
   .auth-header h3{font-size:15px}
   #loader{gap:16px}
-  .wheel-stage{width:80px;height:80px}
-  .wheel{width:80px;height:80px}
+  .wheel-stage,.wheel{width:80px;height:80px}
   .loader-text h2{font-size:12px}
   .loader-progress{width:180px}
 }
 @media(hover:none){
   .kpi:hover{transform:none}
-  .row:hover{transform:none}
-  .btn:active{transform:scale(.98)}
+  .row:hover{transform:none;box-shadow:none}
+  .btn:active{transform:scale(.97)}
 }
-
 @media(prefers-reduced-motion:reduce){
-  *:not(.wheel):not(.wheel-hub):not(.wheel-shadow):not(.loader-meta .dot):not(.auth-submit.loading svg){
-    transition-duration:.01ms !important;
-  }
+  *:not(.wheel):not(.wheel-hub):not(.wheel-shadow):not(.loader-meta .dot):not(.auth-submit.loading svg):not(.sync-badge.syncing svg){transition-duration:.01ms !important;animation-duration:.01ms !important}
   .wheel{animation:spinWheel 1.4s linear infinite !important}
-  .wheel-hub{animation:none !important}
-  .wheel-shadow{animation:none !important}
-  .auth-submit.loading svg{animation:spin 0.8s linear infinite !important}
+  .wheel-hub,.wheel-shadow{animation:none !important}
+  .auth-submit.loading svg{animation:spin .8s linear infinite !important}
 }
-
 @media print{
-  .topbar-actions,.tabs,.row-actions,#loader,.toast-wrap,.modal-bg{display:none !important}
+  .topbar-actions,.tabs,.row-actions,#loader,.toast-wrap,.modal-bg,.rules-banner{display:none !important}
   body{background:#fff;color:#000}
   .app{max-width:100%;padding:0}
   .panel,.kpi,.row{border-color:#ccc;box-shadow:none}
@@ -761,7 +532,6 @@ textarea.field{height:auto;min-height:76px;padding:10px 12px;resize:vertical;lin
 </head>
 <body>
 
-<!-- LOADER -->
 <div id="loader">
   <div class="wheel-stage">
     <div class="wheel-shadow"></div>
@@ -782,7 +552,6 @@ textarea.field{height:auto;min-height:76px;padding:10px 12px;resize:vertical;lin
 
 <div class="app">
 
-  <!-- TOPBAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark">
@@ -797,6 +566,12 @@ textarea.field{height:auto;min-height:76px;padding:10px 12px;resize:vertical;lin
       </div>
     </div>
     <div class="topbar-actions">
+      <span id="syncBadge" class="sync-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 21h5v-5"/>
+        </svg>
+        <span id="syncText">Offline</span>
+      </span>
       <span id="roleChip" class="role-chip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
           <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
@@ -823,7 +598,17 @@ textarea.field{height:auto;min-height:76px;padding:10px 12px;resize:vertical;lin
     </div>
   </header>
 
-  <!-- PAGE HEADER -->
+  <div id="rulesBanner" class="rules-banner">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/>
+    </svg>
+    <div class="rules-banner-content">
+      <h4>Firebase Rules memblokir akses</h4>
+      <p>Data tidak akan tersimpan sampai rules diizinkan. Buka <strong>Firebase Console → Realtime Database → Rules</strong> dan set ke <code>".read": true, ".write": true</code> (test mode) atau aktifkan Anonymous Auth. <strong>Data tetap aman di perangkat ini</strong> sampai Firebase diperbaiki.</p>
+    </div>
+    <button id="rulesDismiss">Mengerti</button>
+  </div>
+
   <div class="page-header">
     <div>
       <h2>Jadwal Operasional</h2>
@@ -837,60 +622,54 @@ textarea.field{height:auto;min-height:76px;padding:10px 12px;resize:vertical;lin
     </div>
   </div>
 
-  <!-- KPI -->
   <div class="kpi-grid">
     <div class="kpi">
-      <div class="kpi-head">
-        <div class="kpi-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
-          </svg>
-        </div>
-        <span class="kpi-trend">Total</span>
+      <div class="kpi-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+        </svg>
       </div>
-      <div class="kpi-value" id="kpiTotal">0</div>
-      <div class="kpi-label">Total Jadwal</div>
+      <div class="kpi-info">
+        <div class="kpi-value" id="kpiTotal">0</div>
+        <div class="kpi-label">Total Jadwal</div>
+      </div>
     </div>
     <div class="kpi">
-      <div class="kpi-head">
-        <div class="kpi-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>
-          </svg>
-        </div>
-        <span class="kpi-trend">MTD</span>
+      <div class="kpi-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>
+        </svg>
       </div>
-      <div class="kpi-value" id="kpiMonth">0</div>
-      <div class="kpi-label">Bulan Ini</div>
+      <div class="kpi-info">
+        <div class="kpi-value" id="kpiMonth">0</div>
+        <div class="kpi-label">Bulan Ini</div>
+      </div>
     </div>
     <div class="kpi">
-      <div class="kpi-head">
-        <div class="kpi-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
-          </svg>
-        </div>
-        <span class="kpi-trend">Unik</span>
+      <div class="kpi-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
       </div>
-      <div class="kpi-value" id="kpiArea">0</div>
-      <div class="kpi-label">Daerah Tujuan</div>
+      <div class="kpi-info">
+        <div class="kpi-value" id="kpiArea">0</div>
+        <div class="kpi-label">Daerah Tujuan</div>
+      </div>
     </div>
     <div class="kpi">
-      <div class="kpi-head">
-        <div class="kpi-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
-            <circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>
-          </svg>
-        </div>
-        <span class="kpi-trend">Unit</span>
+      <div class="kpi-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+          <circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>
+        </svg>
       </div>
-      <div class="kpi-value" id="kpiVehicle">0</div>
-      <div class="kpi-label">Kendaraan</div>
+      <div class="kpi-info">
+        <div class="kpi-value" id="kpiVehicle">0</div>
+        <div class="kpi-label">Kendaraan</div>
+      </div>
     </div>
   </div>
 
-  <!-- TABS -->
   <div class="tabs">
     <button class="tab active" data-tab="jadwal">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -906,7 +685,6 @@ textarea.field{height:auto;min-height:76px;padding:10px 12px;resize:vertical;lin
     </button>
   </div>
 
-  <!-- PANEL KELOLA -->
   <div id="panelKelola" class="panel" style="display:none;">
     <div class="panel-head">
       <h3>
@@ -930,11 +708,32 @@ textarea.field{height:auto;min-height:76px;padding:10px 12px;resize:vertical;lin
         </div>
         <div class="form-group">
           <label for="fKendaraan">Kendaraan</label>
-          <input type="text" id="fKendaraan" class="field" placeholder="Contoh: Toyota Avanza · B 1234 XYZ" required>
+          <select id="fKendaraan" class="field" required>
+            <option value="">Pilih Kendaraan</option>
+            <option value="ENGKEL">ENGKEL</option>
+            <option value="ESEMKA">ESEMKA</option>
+          </select>
         </div>
         <div class="form-group full">
           <label for="fDaerah">Daerah Tujuan</label>
           <input type="text" id="fDaerah" class="field" placeholder="Contoh: Bandung, Cimahi" required>
+        </div>
+        <div class="form-group full">
+          <label>Status Jadwal</label>
+          <div class="status-picker">
+            <label class="opt-scheduled">
+              <input type="radio" name="fStatus" value="scheduled" checked>
+              <span>Dijadwalkan</span>
+            </label>
+            <label class="opt-progress">
+              <input type="radio" name="fStatus" value="progress">
+              <span>Dalam Proses</span>
+            </label>
+            <label class="opt-done">
+              <input type="radio" name="fStatus" value="done">
+              <span>Selesai</span>
+            </label>
+          </div>
         </div>
         <div class="form-group full">
           <label for="fCatatan">Catatan <span style="color:var(--text-3);font-weight:400">(opsional)</span></label>
@@ -952,7 +751,6 @@ textarea.field{height:auto;min-height:76px;padding:10px 12px;resize:vertical;lin
     </div>
   </div>
 
-  <!-- PANEL JADWAL -->
   <div id="panelJadwal" class="panel">
     <div class="panel-head">
       <h3>
@@ -976,6 +774,12 @@ textarea.field{height:auto;min-height:76px;padding:10px 12px;resize:vertical;lin
           </svg>
           <input type="text" id="searchInput" placeholder="Cari daerah, kendaraan, atau catatan...">
         </div>
+        <select class="filter-select" id="filterStatus">
+          <option value="all">Semua Status</option>
+          <option value="scheduled">Dijadwalkan</option>
+          <option value="progress">Dalam Proses</option>
+          <option value="done">Selesai</option>
+        </select>
         <select class="filter-select" id="sortSelect">
           <option value="asc">Tanggal: Terdekat</option>
           <option value="desc">Tanggal: Terbaru</option>
@@ -987,7 +791,7 @@ textarea.field{height:auto;min-height:76px;padding:10px 12px;resize:vertical;lin
 
 </div>
 
-<!-- MODAL SIGN IN -->
+<!-- ========== MODAL LOGIN ========== -->
 <div class="modal-bg" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="modal-auth">
     <div class="auth-brand">
@@ -1003,27 +807,21 @@ textarea.field{height:auto;min-height:76px;padding:10px 12px;resize:vertical;lin
         <div class="auth-features">
           <div class="auth-feature">
             <div class="auth-feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"/>
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
             <span>Kelola jadwal & rute secara real-time</span>
           </div>
           <div class="auth-feature">
             <div class="auth-feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"/>
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
-            <span>Monitoring kendaraan operasional</span>
+            <span>Tracking status: dijadwalkan → proses → selesai</span>
           </div>
           <div class="auth-feature">
             <div class="auth-feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"/>
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
-            <span>Akses multi-device, responsif penuh</span>
+            <span>Akses multi-device, tersinkron real-time</span>
           </div>
         </div>
       </div>
@@ -1034,9 +832,7 @@ textarea.field{height:auto;min-height:76px;padding:10px 12px;resize:vertical;lin
 
     <div class="auth-form">
       <button class="auth-close" id="closeModalBtn" aria-label="Tutup">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 6 6 18M6 6l12 12"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
       <div class="auth-header">
         <h3 id="authTitle">Sign in to your account</h3>
@@ -1080,83 +876,164 @@ textarea.field{height:auto;min-height:76px;padding:10px 12px;resize:vertical;lin
           <span>Sign In</span>
         </button>
       </form>
-      <div class="auth-info">
-        <div class="auth-info-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          </svg>
-        </div>
-        <div class="auth-info-body">
-          <div class="auth-info-title">Kredensial Akses Admin</div>
-          <div class="auth-info-row"><span>Username</span><code>admin26</code></div>
-          <div class="auth-info-row"><span>Password</span><code>admin26</code></div>
-        </div>
-      </div>
     </div>
   </div>
 </div>
 
-<!-- TOAST -->
+<!-- ========== MODAL DETAIL ========== -->
+<div class="modal-bg" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="modal-detail">
+    <button class="detail-close" id="detailClose" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="detail-hero">
+      <div class="detail-hero-date">
+        <span class="d" id="dDay">—</span>
+        <span class="m" id="dMonth">—</span>
+      </div>
+      <div class="detail-hero-info">
+        <span class="status-badge scheduled" id="dStatus">Dijadwalkan</span>
+        <h3 id="dTitle">Detail Jadwal</h3>
+        <p id="dFullDate">—</p>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <div class="detail-item-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+          </div>
+          <div class="detail-item-content">
+            <div class="detail-item-label">Kendaraan</div>
+            <div class="detail-item-value" id="dKendaraan">—</div>
+          </div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-item-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="detail-item-content">
+            <div class="detail-item-label">Daerah Tujuan</div>
+            <div class="detail-item-value" id="dDaerah">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="detail-notes">
+        <div class="detail-notes-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Catatan
+        </div>
+        <div class="detail-notes-content" id="dNotes">—</div>
+      </div>
+      <div class="detail-status-block" id="dStatusBlock" style="display:none">
+        <div class="detail-status-label">Ubah Status</div>
+        <div class="detail-status-buttons">
+          <button class="detail-status-btn" data-status="scheduled">Dijadwalkan</button>
+          <button class="detail-status-btn" data-status="progress">Dalam Proses</button>
+          <button class="detail-status-btn" data-status="done">Selesai</button>
+        </div>
+      </div>
+    </div>
+    <div class="detail-footer">
+      <button class="btn btn-ghost" id="detailCloseBtn">Tutup</button>
+      <button class="btn btn-primary" id="detailEditBtn" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+        <span class="txt">Edit</span>
+      </button>
+      <button class="btn btn-danger" id="detailDeleteBtn" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        <span class="txt">Hapus</span>
+      </button>
+    </div>
+  </div>
+</div>
+
 <div class="toast-wrap" id="toastWrap"></div>
 
-<script>
-/* ==================== KONFIGURASI ==================== */
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+import { getDatabase, ref, onValue, set, remove } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+
+// ============================================================
+// KONFIGURASI FIREBASE
+// ============================================================
+const firebaseConfig = {
+  apiKey: "AIzaSyCtYXTD8bqD5sTFLi8Dh6LgTEDZN9Y9A0g",
+  authDomain: "jadwal-armada.firebaseapp.com",
+  databaseURL: "https://jadwal-armada-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "jadwal-armada",
+  storageBucket: "jadwal-armada.firebasestorage.app",
+  messagingSenderId: "203420278466",
+  appId: "1:203420278466:web:43f6f07e86835f7458255b"
+};
+
 const ADMIN_USER = 'admin26';
 const ADMIN_PASS = 'admin26';
-const STORAGE_KEY = 'jadwal_egy_sopir';
+const DB_PATH = 'schedules';
+const LS_KEY = 'jadwal_egy_sopir';
+const LS_ADMIN = 'egy_admin';
+const VEHICLES = ['ENGKEL', 'ESEMKA'];
 
-let schedules = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+const STATUS_LABEL = {
+  scheduled: 'Dijadwalkan',
+  progress: 'Dalam Proses',
+  done: 'Selesai'
+};
+
+let schedules = [];
 let isAdmin = false;
 let editId = null;
 let activeTab = 'jadwal';
+let firebaseReady = false;
+let db = null;
+let dbRef = null;
+let currentDetailId = null;
+
+// === Sync engine state ===
+let initialSyncDone = false;
+let firebaseWritesFailing = false;
+// Items sedang dalam proses write — tidak boleh di-wipe oleh onValue
+const pendingWrites = new Set();
 
 const $ = id => document.getElementById(id);
 const scheduleList = $('scheduleList');
 
-/* ==================== LOADER — FIXED ==================== */
+/* ========== LOADER ========== */
 (function initLoader(){
   const overlay = $('loader');
   const fill = $('loaderFill');
   const pctEl = $('loaderPct');
   if(!overlay) return;
-
-  const DURATION = 5000;
-  const startTime = Date.now();
+  const DURATION = 2500;
+  const startTime = performance.now();
   let finished = false;
-  let intervalId = null;
+  let rafId = null;
+  let safetyId = null;
 
   function finish(){
     if(finished) return;
     finished = true;
-    if(intervalId) clearInterval(intervalId);
+    if(rafId) cancelAnimationFrame(rafId);
+    if(safetyId) clearTimeout(safetyId);
     overlay.classList.add('hide');
-    setTimeout(() => {
-      if(overlay.parentNode) overlay.remove();
-    }, 600);
+    setTimeout(() => { if(overlay.parentNode) overlay.remove(); }, 600);
   }
 
-  intervalId = setInterval(() => {
-    const elapsed = Date.now() - startTime;
-    const pct = Math.min(100, Math.floor((elapsed / DURATION) * 100));
-    if(fill) fill.style.width = pct + '%';
-    if(pctEl) pctEl.textContent = pct + '%';
-    if(elapsed >= DURATION) finish();
-  }, 50);
-
-  function raf(now){
+  function update(){
     if(finished) return;
-    const elapsed = now - startTime;
-    const pct = Math.min(100, (elapsed / DURATION) * 100);
+    const elapsed = performance.now() - startTime;
+    const pct = Math.max(0, Math.min(100, (elapsed / DURATION) * 100));
     if(fill) fill.style.width = pct + '%';
     if(pctEl) pctEl.textContent = Math.floor(pct) + '%';
-    if(elapsed < DURATION) requestAnimationFrame(raf);
+    if(elapsed >= DURATION){ finish(); }
+    else { rafId = requestAnimationFrame(update); }
   }
-  requestAnimationFrame(raf);
-
-  setTimeout(finish, 5500);
+  rafId = requestAnimationFrame(update);
+  safetyId = setTimeout(finish, DURATION + 800);
 })();
 
-/* ==================== ICONS ==================== */
+/* ========== ICONS ========== */
 const ICON = {
   edit:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>`,
   trash:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`,
@@ -1170,7 +1047,6 @@ const ICON = {
   info:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>`
 };
 
-/* ==================== TOAST ==================== */
 function toast(msg, type='info'){
   const icons = {info:ICON.info, success:ICON.check, error:ICON.warn};
   const el = document.createElement('div');
@@ -1180,10 +1056,26 @@ function toast(msg, type='info'){
   setTimeout(() => {
     el.classList.add('out');
     setTimeout(() => el.remove(), 200);
-  }, 3000);
+  }, 3500);
 }
 
-/* ==================== THEME ==================== */
+function setSyncStatus(status, text){
+  const badge = $('syncBadge');
+  const label = $('syncText');
+  badge.className = 'sync-badge ' + status;
+  if(label) label.textContent = text;
+}
+
+function showRulesBanner(show){
+  const b = $('rulesBanner');
+  if(!b) return;
+  if(show) b.classList.add('show');
+  else b.classList.remove('show');
+}
+
+$('rulesDismiss').addEventListener('click', () => showRulesBanner(false));
+
+/* ========== THEME ========== */
 (function initTheme(){
   const saved = localStorage.getItem('egy_theme') || 'dark';
   document.documentElement.setAttribute('data-theme', saved);
@@ -1205,13 +1097,318 @@ function updateThemeIcon(theme){
   }
 }
 
-/* ==================== DATE ==================== */
 function todayChip(){
   const d = new Date();
   $('todayChip').textContent = d.toLocaleDateString('id-ID', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
 }
 
-/* ==================== RENDER ==================== */
+/* ========== HELPERS ========== */
+function isConfigValid(){
+  return firebaseConfig.databaseURL &&
+         !firebaseConfig.databaseURL.includes('GANTI') &&
+         firebaseConfig.apiKey &&
+         !firebaseConfig.apiKey.includes('GANTI');
+}
+
+function normalizeList(raw){
+  if(!raw || typeof raw !== 'object') return [];
+  return Object.keys(raw).map(k => ({
+    id: k,
+    status: 'scheduled',
+    ...raw[k]
+  }));
+}
+
+function loadLocalSchedules(){
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr.map(s => ({ status: 'scheduled', ...s })) : [];
+  } catch(e){
+    return [];
+  }
+}
+
+function saveLocalSchedules(){
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(schedules));
+  } catch(e){ /* ignore */ }
+}
+
+/* ========== INIT FIREBASE ========== */
+async function initFirebase(){
+  // 1. Load local cache dulu supaya UI tidak kosong
+  schedules = loadLocalSchedules();
+
+  if(!isConfigValid()){
+    console.warn('[JadwalArmada] Firebase config belum valid. Fallback ke localStorage.');
+    setSyncStatus('offline', 'Local Only');
+    render();
+    return;
+  }
+
+  try {
+    const app = initializeApp(firebaseConfig);
+    db = getDatabase(app);
+
+    // 2. Anonymous auth (opsional, tapi membantu kalau rules = "auth != null")
+    try {
+      const auth = getAuth(app);
+      await signInAnonymously(auth);
+      console.log('[Firebase] Anonymous auth OK');
+    } catch(authErr){
+      console.warn('[Firebase] Anonymous auth gagal (lanjut tanpa auth):', authErr?.code || authErr?.message);
+      // Tidak fatal — rules mungkin open
+    }
+
+    dbRef = ref(db, DB_PATH);
+    firebaseReady = true;
+    setSyncStatus('syncing', 'Syncing');
+
+    // 3. Render dulu dengan data lokal supaya user tidak lihat kosong
+    render();
+
+    // 4. Pasang listener onValue
+    onValue(dbRef, (snapshot) => {
+      const val = snapshot.val();
+      const remote = normalizeList(val);
+
+      if(!initialSyncDone){
+        initialSyncDone = true;
+
+        // === FIRST SNAPSHOT LOGIC ===
+        // Kalau remote kosong TAPI lokal ada data → push lokal ke remote,
+        // JANGAN wipe lokal. (Kasus: user pernah input saat write gagal.)
+        if(remote.length === 0 && schedules.length > 0){
+          console.log('[Firebase] Remote kosong, push data lokal ke Firebase:', schedules.length, 'item');
+          setSyncStatus('syncing', 'Uploading...');
+          pushLocalToRemote();
+          return;
+        }
+
+        // Kalau remote ada data → remote = sumber kebenaran
+        schedules = remote;
+        saveLocalSchedules();
+        render();
+        setSyncStatus('synced', 'Synced');
+        showRulesBanner(false);
+        if(currentDetailId) refreshDetailIfOpen();
+        return;
+      }
+
+      // === SNAPSHOT BERIKUTNYA ===
+      // Kalau write sedang berjalan, jangan overwrite item yang masih pending
+      const merged = [...remote];
+      pendingWrites.forEach(id => {
+        const localItem = schedules.find(s => s.id === id);
+        if(localItem && !merged.find(s => s.id === id)){
+          merged.push(localItem);
+        }
+      });
+      schedules = merged;
+      saveLocalSchedules();
+      render();
+      setSyncStatus('synced', 'Synced');
+      showRulesBanner(false);
+      if(currentDetailId) refreshDetailIfOpen();
+    }, (err) => {
+      // READ ERROR
+      console.error('[Firebase] Read error:', err);
+      setSyncStatus('offline', 'Read Error');
+      showRulesBanner(true);
+      toast('Firebase read ditolak. Periksa Rules Database.', 'error');
+      // Pertahankan localStorage — JANGAN wipe
+      if(schedules.length === 0) schedules = loadLocalSchedules();
+      render();
+    });
+
+  } catch(err){
+    console.error('[Firebase] Init error:', err);
+    setSyncStatus('offline', 'Error');
+    showRulesBanner(true);
+    render();
+  }
+}
+
+/* ========== PUSH LOCAL TO REMOTE (recovery) ========== */
+async function pushLocalToRemote(){
+  if(!firebaseReady) return;
+  const items = [...schedules];
+  let success = 0;
+  let failed = 0;
+
+  for(const item of items){
+    try {
+      pendingWrites.add(item.id);
+      await set(ref(db, DB_PATH + '/' + item.id), {
+        tanggal: item.tanggal || '',
+        kendaraan: item.kendaraan || '',
+        daerah: item.daerah || '',
+        catatan: item.catatan || '',
+        status: item.status || 'scheduled',
+        updatedAt: Date.now()
+      });
+      pendingWrites.delete(item.id);
+      success++;
+    } catch(err){
+      pendingWrites.delete(item.id);
+      failed++;
+      console.error('[Firebase] Push item gagal:', item.id, err);
+    }
+  }
+
+  firebaseWritesFailing = failed > 0;
+  if(failed > 0){
+    setSyncStatus('offline', 'Partial');
+    showRulesBanner(true);
+    toast(`${success} item berhasil diupload, ${failed} gagal. Periksa Firebase Rules (.write).`, 'error');
+  } else {
+    setSyncStatus('synced', 'Synced');
+    showRulesBanner(false);
+    toast(`${success} jadwal tersinkron ke Firebase.`, 'success');
+  }
+}
+
+/* ========== SAVE ========== */
+async function saveScheduleFB(item){
+  // Simpan ke local dulu (source of truth kalau Firebase gagal)
+  schedules.push(item);
+  saveLocalSchedules();
+  render();
+
+  if(!firebaseReady){
+    return { ok: true, localOnly: true };
+  }
+
+  pendingWrites.add(item.id);
+  try {
+    setSyncStatus('syncing', 'Saving...');
+    await set(ref(db, DB_PATH + '/' + item.id), {
+      tanggal: item.tanggal || '',
+      kendaraan: item.kendaraan || '',
+      daerah: item.daerah || '',
+      catatan: item.catatan || '',
+      status: item.status || 'scheduled',
+      updatedAt: Date.now()
+    });
+    firebaseWritesFailing = false;
+    setSyncStatus('synced', 'Synced');
+    showRulesBanner(false);
+    return { ok: true };
+  } catch(err){
+    console.error('[Firebase] Save error:', err);
+    firebaseWritesFailing = true;
+    setSyncStatus('offline', 'Write Blocked');
+    showRulesBanner(true);
+    // JANGAN rollback — biarkan tersimpan di localStorage
+    // supaya user tidak kehilangan data dan bisa upload saat rules fix
+    return { ok: true, localOnly: true, error: err?.code || err?.message };
+  } finally {
+    pendingWrites.delete(item.id);
+  }
+}
+
+/* ========== UPDATE ========== */
+async function updateScheduleFB(id, data){
+  const idx = schedules.findIndex(s => s.id === id);
+  if(idx > -1) schedules[idx] = { ...schedules[idx], ...data };
+  saveLocalSchedules();
+  render();
+
+  if(!firebaseReady) return { ok: true, localOnly: true };
+
+  const merged = { ...data, updatedAt: Date.now() };
+  pendingWrites.add(id);
+  try {
+    setSyncStatus('syncing', 'Updating...');
+    await set(ref(db, DB_PATH + '/' + id), merged);
+    firebaseWritesFailing = false;
+    setSyncStatus('synced', 'Synced');
+    showRulesBanner(false);
+    return { ok: true };
+  } catch(err){
+    console.error('[Firebase] Update error:', err);
+    firebaseWritesFailing = true;
+    setSyncStatus('offline', 'Write Blocked');
+    showRulesBanner(true);
+    return { ok: true, localOnly: true, error: err?.code || err?.message };
+  } finally {
+    pendingWrites.delete(id);
+  }
+}
+
+/* ========== DELETE ========== */
+async function deleteScheduleFB(id){
+  const prev = schedules.find(s => s.id === id);
+  const prevCopy = prev ? {...prev} : null;
+
+  schedules = schedules.filter(s => s.id !== id);
+  saveLocalSchedules();
+  render();
+
+  if(!firebaseReady) return { ok: true, localOnly: true };
+
+  pendingWrites.add(id);
+  try {
+    setSyncStatus('syncing', 'Deleting...');
+    await remove(ref(db, DB_PATH + '/' + id));
+    firebaseWritesFailing = false;
+    setSyncStatus('synced', 'Synced');
+    showRulesBanner(false);
+    return { ok: true };
+  } catch(err){
+    console.error('[Firebase] Delete error:', err);
+    firebaseWritesFailing = true;
+    setSyncStatus('offline', 'Write Blocked');
+    showRulesBanner(true);
+    // restore di local
+    if(prevCopy){ schedules.push(prevCopy); saveLocalSchedules(); render(); }
+    return { ok: true, localOnly: true, error: err?.code || err?.message };
+  } finally {
+    pendingWrites.delete(id);
+  }
+}
+
+/* ========== UBAH STATUS ========== */
+window.changeStatus = async (id, newStatus) => {
+  if(!isAdmin){ toast('Login admin dulu untuk ubah status.', 'error'); openLogin(); return; }
+  const item = schedules.find(s => s.id === id);
+  if(!item) return;
+  const res = await updateScheduleFB(id, {
+    tanggal: item.tanggal,
+    kendaraan: item.kendaraan,
+    daerah: item.daerah,
+    catatan: item.catatan,
+    status: newStatus
+  });
+  if(res.ok){
+    if(res.localOnly){
+      toast(`Status diubah ke "${STATUS_LABEL[newStatus]}" (lokal — belum tersinkron).`, 'info');
+    } else {
+      toast(`Status diubah ke "${STATUS_LABEL[newStatus]}".`, 'success');
+    }
+    if(currentDetailId === id) refreshDetailIfOpen();
+  } else {
+    toast('Gagal ubah status: ' + (res.error || res.message || 'unknown'), 'error');
+  }
+};
+
+/* ========== KENDARAAN OPTIONS ========== */
+function populateKendaraanOptions(currentValue){
+  const sel = $('fKendaraan');
+  sel.innerHTML = `<option value="">Pilih Kendaraan</option>
+    <option value="ENGKEL">ENGKEL</option>
+    <option value="ESEMKA">ESEMKA</option>`;
+  if(currentValue && !VEHICLES.includes(currentValue)){
+    const opt = document.createElement('option');
+    opt.value = currentValue;
+    opt.textContent = currentValue + ' (data lama)';
+    sel.appendChild(opt);
+  }
+  sel.value = currentValue || '';
+}
+
+/* ========== RENDER ========== */
 function render(){
   $('loginBtn').style.display = isAdmin ? 'none' : 'inline-flex';
   $('logoutBtn').style.display = isAdmin ? 'inline-flex' : 'none';
@@ -1246,16 +1443,21 @@ function renderKPI(){
 function renderList(){
   const q = $('searchInput').value.trim().toLowerCase();
   const sort = $('sortSelect').value;
+  const filterStatus = $('filterStatus').value;
+
   let data = schedules.filter(s => {
+    if(filterStatus !== 'all' && (s.status||'scheduled') !== filterStatus) return false;
     if(!q) return true;
     return (s.daerah||'').toLowerCase().includes(q)
         || (s.kendaraan||'').toLowerCase().includes(q)
         || (s.catatan||'').toLowerCase().includes(q);
   });
+
   data.sort((a,b) => sort === 'desc'
     ? (b.tanggal||'').localeCompare(a.tanggal||'')
     : (a.tanggal||'').localeCompare(b.tanggal||'')
   );
+
   $('countInfo').textContent = data.length;
   scheduleList.innerHTML = '';
 
@@ -1263,13 +1465,15 @@ function renderList(){
     scheduleList.innerHTML = `
       <div class="empty">
         ${q ? ICON.search : ICON.empty}
-        <h4>${q ? 'Tidak ada hasil' : 'Belum ada jadwal'}</h4>
+        <h4>${q ? 'Tidak ada hasil' : (filterStatus !== 'all' ? 'Tidak ada jadwal dengan status ini' : 'Belum ada jadwal')}</h4>
         <p>${q ? 'Coba kata kunci lain atau ubah filter pencarian.' : (isAdmin ? 'Buka tab Kelola untuk menambahkan jadwal pertama.' : 'Silakan tunggu administrator menambahkan jadwal.')}</p>
       </div>`;
     return;
   }
 
   data.forEach(item => {
+    const status = item.status || 'scheduled';
+    const statusLabel = STATUS_LABEL[status] || STATUS_LABEL.scheduled;
     const d = item.tanggal ? new Date(item.tanggal + 'T00:00:00') : null;
     const day = d ? d.getDate() : '—';
     const mon = d ? d.toLocaleDateString('id-ID',{month:'short'}) : '—';
@@ -1277,7 +1481,8 @@ function renderList(){
     const fullDate = d ? d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}) : '—';
 
     const el = document.createElement('div');
-    el.className = 'row';
+    el.className = 'row status-' + status;
+    el.dataset.id = item.id;
     el.innerHTML = `
       <div class="row-date">
         <span class="d">${day}</span>
@@ -1287,6 +1492,7 @@ function renderList(){
         <div class="row-title">
           <strong>${fullDate}</strong>
           <span class="badge badge-day">${weekday}</span>
+          <span class="status-badge ${status}">${statusLabel}</span>
         </div>
         <div class="row-meta">
           <span>${ICON.car}<b>Kendaraan:</b> ${escapeHtml(item.kendaraan || '—')}</span>
@@ -1296,22 +1502,23 @@ function renderList(){
       </div>
       ${isAdmin ? `
       <div class="row-actions">
-        <button class="action-btn edit" title="Edit jadwal" onclick="editData('${item.id}')">${ICON.edit}</button>
-        <button class="action-btn del" title="Hapus jadwal" onclick="hapusData('${item.id}')">${ICON.trash}</button>
+        <div class="status-quick" title="Ubah status cepat">
+          <button class="status-quick-btn q-scheduled ${status==='scheduled'?'active':''}" title="Dijadwalkan" onclick="event.stopPropagation();changeStatus('${item.id}','scheduled')">●</button>
+          <button class="status-quick-btn q-progress ${status==='progress'?'active':''}" title="Dalam Proses" onclick="event.stopPropagation();changeStatus('${item.id}','progress')">●</button>
+          <button class="status-quick-btn q-done ${status==='done'?'active':''}" title="Selesai" onclick="event.stopPropagation();changeStatus('${item.id}','done')">●</button>
+        </div>
+        <button class="action-btn edit" title="Edit jadwal" onclick="event.stopPropagation();editData('${item.id}')">${ICON.edit}</button>
+        <button class="action-btn del" title="Hapus jadwal" onclick="event.stopPropagation();hapusData('${item.id}')">${ICON.trash}</button>
       </div>` : ''}
     `;
     scheduleList.appendChild(el);
   });
 }
 
-/* ==================== UTIL ==================== */
 function escapeHtml(s=''){
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-function save(){
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(schedules));
-  render();
-}
+
 function switchTab(tab){
   activeTab = tab;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
@@ -1319,147 +1526,280 @@ function switchTab(tab){
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
 
-/* ==================== CRUD ==================== */
-$('saveBtn').onclick = () => {
+/* ========== ROW CLICK → DETAIL ========== */
+scheduleList.addEventListener('click', (e) => {
+  if(e.target.closest('.action-btn, .status-quick-btn')) return;
+  const row = e.target.closest('.row');
+  if(!row || !row.dataset.id) return;
+  openDetail(row.dataset.id);
+});
+
+/* ========== SAVE FORM ========== */
+$('saveBtn').onclick = async () => {
   if(!isAdmin){ toast('Hanya admin yang dapat menyimpan.', 'error'); return; }
+  const btn = $('saveBtn');
+  if(btn.disabled) return;
+
   const tanggal   = $('fTanggal').value;
-  const kendaraan = $('fKendaraan').value.trim();
+  const kendaraan = $('fKendaraan').value;
   const daerah    = $('fDaerah').value.trim();
   const catatan   = $('fCatatan').value.trim();
+  const status    = document.querySelector('input[name="fStatus"]:checked')?.value || 'scheduled';
+
   if(!tanggal || !kendaraan || !daerah){
     toast('Tanggal, kendaraan, dan daerah wajib diisi.', 'error');
     return;
   }
-  if(editId){
-    const idx = schedules.findIndex(s => s.id === editId);
-    if(idx > -1) schedules[idx] = { ...schedules[idx], tanggal, kendaraan, daerah, catatan };
-    editId = null;
-    $('formTitle').textContent = 'Tambah Jadwal Baru';
-    $('saveBtn').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Simpan Jadwal`;
-    toast('Jadwal berhasil diperbarui.', 'success');
-  } else {
-    schedules.push({ id: Date.now().toString(), tanggal, kendaraan, daerah, catatan });
-    toast('Jadwal baru berhasil ditambahkan.', 'success');
+  if(!VEHICLES.includes(kendaraan)){
+    toast('Kendaraan harus ENGKEL atau ESEMKA.', 'error');
+    return;
   }
-  resetForm();
-  save();
-  switchTab('jadwal');
+
+  btn.disabled = true;
+  const originalHTML = btn.innerHTML;
+  btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="animation:spin .8s linear infinite"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></svg> Menyimpan...`;
+
+  try {
+    if(editId){
+      const res = await updateScheduleFB(editId, { tanggal, kendaraan, daerah, catatan, status });
+      if(res.ok){
+        if(res.localOnly){
+          toast('Jadwal tersimpan lokal. Firebase menolak write — cek Rules.', 'info');
+        } else {
+          toast('Jadwal berhasil diperbarui.', 'success');
+        }
+        resetForm();
+        switchTab('jadwal');
+      } else {
+        toast('Gagal menyimpan: ' + (res.error || res.message || 'unknown'), 'error');
+      }
+    } else {
+      const item = { id: Date.now().toString(), tanggal, kendaraan, daerah, catatan, status };
+      const res = await saveScheduleFB(item);
+      if(res.ok){
+        if(res.localOnly){
+          toast('Jadwal tersimpan lokal. Firebase menolak write — cek Rules.', 'info');
+        } else {
+          toast('Jadwal baru berhasil ditambahkan.', 'success');
+        }
+        resetForm();
+        switchTab('jadwal');
+      } else {
+        toast('Gagal menyimpan: ' + (res.error || res.message || 'unknown'), 'error');
+      }
+    }
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = originalHTML;
+  }
 };
 
 $('resetBtn').onclick = () => { resetForm(); toast('Form telah direset.', 'info'); };
 
 function resetForm(){
   $('fTanggal').value = '';
-  $('fKendaraan').value = '';
+  populateKendaraanOptions('');
   $('fDaerah').value = '';
   $('fCatatan').value = '';
+  const radio = document.querySelector('input[name="fStatus"][value="scheduled"]');
+  if(radio) radio.checked = true;
   editId = null;
   $('formTitle').textContent = 'Tambah Jadwal Baru';
   $('saveBtn').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Simpan Jadwal`;
 }
 
+/* ========== EDIT & DELETE ========== */
 window.editData = (id) => {
   if(!isAdmin){ toast('Silakan login sebagai admin.', 'error'); openLogin(); return; }
   const item = schedules.find(s => s.id === id);
   if(!item) return;
+  closeDetail();
   $('fTanggal').value = item.tanggal || '';
-  $('fKendaraan').value = item.kendaraan || '';
+  populateKendaraanOptions(item.kendaraan || '');
   $('fDaerah').value = item.daerah || '';
   $('fCatatan').value = item.catatan || '';
+  const statusVal = item.status || 'scheduled';
+  const radio = document.querySelector(`input[name="fStatus"][value="${statusVal}"]`);
+  if(radio) radio.checked = true;
   editId = id;
   $('formTitle').textContent = 'Edit Jadwal';
-  $('saveBtn').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Perbarui Jadwal`;
-  switchTab('kelola');
-  window.scrollTo({ top:0, behavior:'smooth' });
+  $('saveBtn').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Update Jadwal`;
+  if(activeTab !== 'kelola') switchTab('kelola');
+  setTimeout(() => $('panelKelola').scrollIntoView({behavior:'smooth', block:'start'}), 100);
 };
 
-window.hapusData = (id) => {
+window.hapusData = async (id) => {
   if(!isAdmin){ toast('Silakan login sebagai admin.', 'error'); openLogin(); return; }
-  if(!confirm('Hapus jadwal ini secara permanen?')) return;
-  schedules = schedules.filter(s => s.id !== id);
-  toast('Jadwal telah dihapus.', 'success');
-  save();
+  const item = schedules.find(s => s.id === id);
+  if(!item) return;
+  if(!confirm(`Hapus jadwal ke "${item.daerah}" tanggal ${item.tanggal}?`)) return;
+
+  const res = await deleteScheduleFB(id);
+  if(res.ok){
+    if(res.localOnly){
+      toast('Jadwal dihapus lokal. Firebase menolak — cek Rules.', 'info');
+    } else {
+      toast('Jadwal berhasil dihapus.', 'success');
+    }
+    if(currentDetailId === id) closeDetail();
+  } else {
+    toast('Gagal hapus: ' + (res.error || res.message || 'unknown'), 'error');
+  }
 };
 
-/* ==================== SEARCH & SORT ==================== */
-$('searchInput').addEventListener('input', renderList);
-$('sortSelect').addEventListener('change', renderList);
-
-/* ==================== AUTH ==================== */
+/* ========== LOGIN ========== */
 function openLogin(){
+  if(isAdmin){ toast('Anda sudah login.', 'info'); return; }
   $('loginModal').classList.add('active');
-  document.body.style.overflow = 'hidden';
-  setTimeout(() => $('username').focus(), 200);
+  setTimeout(() => $('username').focus(), 150);
 }
-function closeModal(){
+function closeLogin(){
   $('loginModal').classList.remove('active');
-  document.body.style.overflow = '';
-  $('username').value = '';
-  $('password').value = '';
-  $('password').type = 'password';
-  $('doLoginBtn').disabled = false;
-  $('doLoginBtn').classList.remove('loading');
+  $('authForm').reset();
 }
 
 $('loginBtn').onclick = openLogin;
-$('closeModalBtn').onclick = closeModal;
-$('loginModal').addEventListener('click', e => {
-  if(e.target === $('loginModal')) closeModal();
-});
+$('closeModalBtn').onclick = closeLogin;
+$('loginModal').onclick = (e) => { if(e.target === $('loginModal')) closeLogin(); };
 
 $('pwToggle').onclick = () => {
-  const p = $('password');
-  p.type = p.type === 'password' ? 'text' : 'password';
+  const pw = $('password');
+  const icon = $('pwToggle').querySelector('svg');
+  if(pw.type === 'password'){
+    pw.type = 'text';
+    icon.innerHTML = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" x2="23" y1="1" y2="23"/>`;
+  } else {
+    pw.type = 'password';
+    icon.innerHTML = `<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>`;
+  }
 };
 
-$('authForm').addEventListener('submit', e => {
+$('authForm').onsubmit = (e) => {
   e.preventDefault();
-  doLogin();
-});
+  const btn = $('doLoginBtn');
+  if(btn.disabled) return;
 
-function doLogin(){
   const u = $('username').value.trim();
   const p = $('password').value;
-  const btn = $('doLoginBtn');
 
-  if(!u || !p){
-    toast('Username dan password wajib diisi.', 'error');
-    return;
-  }
-
-  btn.classList.add('loading');
-  btn.disabled = true;
-
-  setTimeout(() => {
-    if(u !== ADMIN_USER || p !== ADMIN_PASS){
-      toast('Kredensial tidak valid. Coba lagi.', 'error');
-      btn.classList.remove('loading');
-      btn.disabled = false;
-      return;
-    }
+  if(u === ADMIN_USER && p === ADMIN_PASS){
     isAdmin = true;
-    closeModal();
+    if($('rememberMe').checked){
+      localStorage.setItem(LS_ADMIN, '1');
+    }
+    closeLogin();
+    toast('Selamat datang, Admin!', 'success');
     render();
-    toast('Selamat datang, Administrator.', 'success');
-  }, 400);
-}
-
-$('logoutBtn').onclick = () => {
-  isAdmin = false;
-  resetForm();
-  render();
-  toast('Anda telah keluar dari sesi admin.', 'info');
+  } else {
+    toast('Username atau password salah.', 'error');
+    $('password').value = '';
+    $('password').focus();
+  }
 };
 
-document.addEventListener('keydown', e => {
-  if(e.key === 'Escape' && $('loginModal').classList.contains('active')){
-    closeModal();
+$('logoutBtn').onclick = () => {
+  if(!confirm('Yakin ingin logout?')) return;
+  isAdmin = false;
+  localStorage.removeItem(LS_ADMIN);
+  closeDetail();
+  toast('Anda telah logout.', 'info');
+  render();
+};
+
+// Auto-login kalau "Ingat saya" dicentang sebelumnya
+if(localStorage.getItem(LS_ADMIN) === '1'){
+  isAdmin = true;
+}
+
+/* ========== DETAIL MODAL ========== */
+function openDetail(id){
+  const item = schedules.find(s => s.id === id);
+  if(!item) return;
+
+  currentDetailId = id;
+  const status = item.status || 'scheduled';
+
+  const d = item.tanggal ? new Date(item.tanggal + 'T00:00:00') : null;
+  $('dDay').textContent = d ? d.getDate() : '—';
+  $('dMonth').textContent = d ? d.toLocaleDateString('id-ID',{month:'short'}) : '—';
+  $('dFullDate').textContent = d ? d.toLocaleDateString('id-ID',{weekday:'long', day:'numeric', month:'long', year:'numeric'}) : '—';
+  $('dTitle').textContent = item.daerah ? 'Ke ' + item.daerah : 'Detail Jadwal';
+
+  const statusEl = $('dStatus');
+  statusEl.className = 'status-badge ' + status;
+  statusEl.textContent = STATUS_LABEL[status] || STATUS_LABEL.scheduled;
+
+  $('dKendaraan').textContent = item.kendaraan || '—';
+  $('dDaerah').textContent = item.daerah || '—';
+
+  const notesEl = $('dNotes');
+  if(item.catatan){
+    notesEl.textContent = item.catatan;
+    notesEl.classList.remove('empty-note');
+  } else {
+    notesEl.textContent = 'Tidak ada catatan';
+    notesEl.classList.add('empty-note');
+  }
+
+  const statusBlock = $('dStatusBlock');
+  statusBlock.style.display = isAdmin ? 'block' : 'none';
+  statusBlock.querySelectorAll('.detail-status-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.status === status);
+  });
+
+  $('detailEditBtn').style.display = isAdmin ? 'inline-flex' : 'none';
+  $('detailDeleteBtn').style.display = isAdmin ? 'inline-flex' : 'none';
+
+  $('detailModal').classList.add('active');
+}
+
+function closeDetail(){
+  $('detailModal').classList.remove('active');
+  currentDetailId = null;
+}
+
+function refreshDetailIfOpen(){
+  if(currentDetailId) openDetail(currentDetailId);
+}
+
+$('detailClose').onclick = closeDetail;
+$('detailCloseBtn').onclick = closeDetail;
+$('detailModal').onclick = (e) => { if(e.target === $('detailModal')) closeDetail(); };
+
+$('detailEditBtn').onclick = () => { if(currentDetailId) editData(currentDetailId); };
+$('detailDeleteBtn').onclick = () => { if(currentDetailId) hapusData(currentDetailId); };
+
+document.querySelectorAll('.detail-status-btn').forEach(btn => {
+  btn.onclick = () => {
+    if(!currentDetailId) return;
+    changeStatus(currentDetailId, btn.dataset.status);
+  };
+});
+
+/* ========== FILTER & SEARCH ========== */
+$('searchInput').addEventListener('input', renderList);
+$('filterStatus').addEventListener('change', renderList);
+$('sortSelect').addEventListener('change', renderList);
+
+/* ========== ESC KEY ========== */
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape'){
+    if($('loginModal').classList.contains('active')) closeLogin();
+    else if($('detailModal').classList.contains('active')) closeDetail();
   }
 });
 
-/* ==================== INIT ==================== */
+/* ========== INIT ========== */
 todayChip();
-render();
+
+// Set tanggal default hari ini di form
+(function initDateField(){
+  const today = new Date().toISOString().split('T')[0];
+  $('fTanggal').value = today;
+})();
+
+// Start Firebase & render
+initFirebase();
 </script>
 </body>
 </html>
